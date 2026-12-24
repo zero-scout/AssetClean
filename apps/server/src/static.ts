@@ -550,7 +550,8 @@ async function respond(req: IncomingMessage, res: ServerResponse, options: Stati
   const isHtml = type.startsWith("text/html");
   const isCompressible = COMPRESSIBLE.has(reply.ext);
   const headers: Record<string, string | number> = {
-    "Content-Type": type,
+    // 使用小写字段名。实测本机 Chrome 159 下载插件时，标题式大小写会导致 ZIP 传输提前关闭。
+    "content-type": type,
     "X-Content-Type-Options": "nosniff",
     // 带哈希的构建产物可以永久缓存；其余每次都向服务器确认
     "Cache-Control": options.privateMode ? "private, no-store" : reply.cacheControl,

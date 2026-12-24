@@ -156,6 +156,10 @@ function addDirToZip(zip, srcDir, zipPrefix, shouldSkip = () => false) {
 
 async function writeZipArchive(zip, outPath) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  // JSZip creates parent entries using the current time even for dated files.
+  for (const entry of Object.values(zip.files)) {
+    if (entry.dir) entry.date = FIXED_ZIP_DATE;
+  }
   const buf = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 6 } });
   fs.writeFileSync(outPath, buf);
   return buf.byteLength;
