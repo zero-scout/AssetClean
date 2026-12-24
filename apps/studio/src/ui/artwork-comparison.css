@@ -1,0 +1,22 @@
+@layer feature {
+.artwork-comparison .split { aspect-ratio: 16/9; position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 20px 36px -16px var(--demo-shadow); }
+.artwork-comparison .split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.artwork-comparison .cutout.zoom img { transform: scale(2); transform-origin: 50% 30%; }
+.artwork-comparison .cutout.zoom .first { clip-path: inset(0 calc(75% - var(--pos) / 2) 0 0); }
+.artwork-comparison .legend button { color: var(--accent); background: var(--input); border-radius: var(--r-md); padding: 6px 10px; }
+.artwork-comparison .first { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.artwork-comparison .split input { margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.artwork-comparison .divide { position: absolute; inset: 0 auto 0 var(--pos); width: 2px; background: var(--palette-white); box-shadow: 0 2px 6px var(--demo-shadow); transform: translateX(-50%); }
+.artwork-comparison .divide>span { position: absolute; top: 50%; left: 1px; transform: translate(-50%,-50%); width: 38px; height: 38px; background: var(--palette-white); border-radius: 50%; box-shadow: 0 2px 9px var(--demo-shadow); color: var(--demo-night); }
+.artwork-comparison .cutout { background: repeating-conic-gradient(var(--demo-checker) 0 25%,var(--demo-paper) 0 50%) 0/28px 28px; }
+:root[data-theme="dark"] .artwork-comparison .cutout { background: repeating-conic-gradient(var(--demo-line) 0 25%,var(--demo-night) 0 50%) 0/28px 28px; }
+.artwork-comparison .split:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.artwork-comparison .center { display: grid; place-items: center; }
+.artwork-comparison .legend { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: var(--text-base); color: var(--text-3); }
+.artwork-comparison .inline { display: inline-flex; align-items: center; gap: 6px; }
+.artwork-comparison b { color: var(--text); font-weight: 550; }
+@media (max-width: 760px) {
+  .artwork-comparison .divide > span { width: 31px; height: 31px; }
+  .artwork-comparison .legend { font-size: var(--text-xs); }
+}
+}

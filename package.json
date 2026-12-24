@@ -1,0 +1,41 @@
+{
+  "name": "assetclean-community",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Game UI editor, asset tools and game engine plugins",
+  "packageManager": "npm@11.9.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @cocos-ui-studio/uiir && npm run build -w @cocos-ui-studio/psd-import && node tools/build-extension.mjs && npm run build -w @cocos-ui-studio/studio",
+    "build:extension": "npm run build -w @cocos-ui-studio/uiir && npm run build -w @cocos-ui-studio/psd-import && node tools/build-extension.mjs",
+    "test:extension": "node --test extensions/cocos-ui-importer/tests/mapping.test.cjs extensions/cocos-ui-importer/tests/importer.test.cjs extensions/cocos-ui-importer/tests/scene.test.cjs extensions/cocos-ui-importer/tests/skin.test.cjs extensions/cocos-ui-importer/tests/mcp.test.cjs extensions/cocos2x-ui-importer/tests/cocos2x.test.cjs extensions/godot-ui-importer/tests/godot-plugin.test.mjs extensions/unity-ui-importer/tests/unity-plugin.test.mjs extensions/unreal-ui-importer/tests/unreal-plugin.test.mjs",
+    "test:game-tools": "node --test tools/game-codex.test.mjs tools/game-check.test.mjs",
+    "test": "npm run test --workspaces --if-present && npm run test:extension",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "psd2package": "npm run build -w @cocos-ui-studio/uiir && npm run build -w @cocos-ui-studio/psd-import && node packages/psd-import/bin/psd2package.mjs",
+    "skin": "npm run build -w @cocos-ui-studio/uiir && npm run build -w @cocos-ui-studio/psd-import && node packages/psd-import/bin/skin.mjs",
+    "e2e:prepare": "npm run build -w @cocos-ui-studio/uiir && npm run build -w @cocos-ui-studio/psd-import && node tools/fixtures/sample-psd.mjs runtime/fixtures/lobby_popup_v1.psd v1 && node tools/fixtures/sample-psd.mjs runtime/fixtures/lobby_popup_v2.psd v2 && node packages/psd-import/bin/psd2package.mjs runtime/fixtures/lobby_popup_v1.psd runtime/packages/lobby_popup_v1 --name lobby_popup && node packages/psd-import/bin/psd2package.mjs runtime/fixtures/lobby_popup_v2.psd runtime/packages/lobby_popup_v2 --name lobby_popup",
+    "game:codex": "node tools/game-codex.mjs",
+    "game:check": "node tools/game-check.mjs",
+    "game:pack": "node tools/game-check.mjs --pack",
+    "mcp:check": "node tools/mcp-check.mjs",
+    "start": "node --disable-warning=ExperimentalWarning apps/server/src/main.ts",
+    "dev": "npm run dev -w @cocos-ui-studio/studio"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "ajv": "8.20.0",
+    "esbuild": "^0.28.1",
+    "parse5": "8.1.1",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  },
+  "license": "Apache-2.0"
+}

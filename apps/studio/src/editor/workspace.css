@@ -1,0 +1,116 @@
+@layer feature {
+.editor-mode .viewport { overflow-anchor: none; container-type: inline-size; }
+.editor-mode .viewport.pan-mode, .editor-mode .frame-header-pill { touch-action: none; }
+.editor-mode .guide.x { left: 0; }
+.editor-mode .guide.y { top: 0; }
+.editor-mode .stage > .drag-guides .guide.x { top: 0; bottom: 0; left: 50%; }
+.editor-mode .stage > .drag-guides .guide.y { left: 0; right: 0; top: 50%; }
+.editor-mode .artboard-label { max-width: min(100%, 100cqw - 8px); }
+.editor-mode .artboard-label > span { overflow: hidden; text-overflow: ellipsis; }
+.editor-mode .artboard-label > .muted { flex-shrink: 0; }
+.editor-mode .left-panel .add-bar .btn.wide { flex: 1 1 0; width: auto; min-width: 0; }
+.editor-mode .left-panel .tree-row { gap: 3px; padding-right: 3px; }
+.editor-mode .left-panel .tree-row:has(.tree-frame-dim) { height: 44px; }
+.editor-mode .tree-frame-dim { display: block; overflow: hidden; text-overflow: ellipsis; }
+.editor-mode .tree-row:focus-within :is(.tree-lock, .tree-eye) { opacity: 1; }
+@media (hover: none) {
+  .editor-mode .tree-row :is(.tree-lock, .tree-eye) { opacity: 1; width: 28px; height: 28px; }
+}
+.editor-mode .canvas-hud .fit-target { width: auto; height: 32px; font-size: var(--text-sm); background-color: var(--card); }
+@media (max-width: 1180px) {
+  .editor-mode .canvas-hud .zoom-slider { width: 54px; }
+  .editor-mode .canvas-col.is-freeform .canvas-hud { flex-wrap: wrap-reverse; justify-content: end; max-width: calc(100% - 44px); }
+  .editor-mode .tool-dock :is(.ed-frame-dock-wrap, .dropdown) { position: static; }
+}
+@media (min-width: 900px) and (max-width: 959px) {
+  .editor-mode .tool-dock .dock-aigc-btn { width: 34px; }
+  .editor-mode .tool-dock :is(.dock-aigc-btn span, .dock-sep) { display: none; }
+}
+.studio.editor-mode { grid-template-rows: 48px minmax(0, 1fr) auto; }
+.editor-mode .appbar, .editor-mode .ed-statusbar { background: var(--card); }
+.editor-mode .appbar .ed-center-pill { background: transparent; box-shadow: none; gap: 5px; }
+.editor-mode .appbar .ed-center-pill .btn { height: 34px; border-radius: var(--r-sm); }
+.editor-mode .appbar .ed-center-pill .btn:is(:hover, .on) { background: var(--bg-2); box-shadow: none; }
+.editor-mode .workspace {
+  --layers-width: 248px;
+  --inspector-width: 320px;
+  grid-template-columns: var(--layers-width) minmax(0, 1fr) var(--inspector-width);
+  --paper-grid: linear-gradient(color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px);
+  background: var(--canvas);
+}
+@media (max-width: 1180px) {
+  .editor-mode .workspace { --layers-width: 224px; --inspector-width: 288px; }
+}
+.editor-mode .workspace.no-left { grid-template-columns: minmax(0, 1fr) var(--inspector-width); }
+.editor-mode .workspace.no-right { --inspector-width: 0px; }
+.editor-mode .workspace.no-right .right-panel { display: none; }
+.editor-mode .workspace:not(:has(.no-dots)) { background-image: var(--paper-grid); background-size: 28px 28px; }
+.editor-mode .workspace .canvas-col { background: transparent; container-type: size; }
+@container (height < 244px) {
+  .editor-mode .canvas-col .frame-header-pill { display: none; }
+  .editor-mode .canvas-col .tool-dock { bottom: 6px; }
+}
+.editor-mode .tool-dock:has(.menu-pop) { z-index: var(--z-dropdown); }
+.editor-mode .tool-dock .menu-pop {
+  /* 从画布实高扣除工具条、条底留白和菜单上下间隙。 */
+  max-height: calc(100cqh - 100% - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.editor-mode .workspace .panel {
+  background: var(--card);
+  border: 0;
+  border-radius: var(--r-md);
+  box-shadow: var(--card-elev);
+}
+.editor-mode .workspace .left-panel { margin: 16px 0 16px 16px; }
+.editor-mode .workspace .right-panel { margin: 16px 16px 16px 0; }
+.editor-mode .left-panel .panel-tabs button.on { color: var(--accent); border-radius: 0; background: transparent; box-shadow: inset 0 -2px var(--accent); }
+.editor-mode .inspector :is(.num-input, .text-input, .select, .color-field) { background: var(--input); border-radius: var(--r-sm); }
+.editor-mode .inspector .prop-row:has(> .prop-value, > .color-field, > .icon-btn) { grid-template-columns: 62px minmax(0, 1fr) max-content; }
+.frame-preset { display: grid; align-items: center; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 4px; margin-bottom: 8px; }
+.frame-preset .select { min-width: 0; width: 100%; padding-inline: 4px; }
+.editor-mode .canvas-col :is(.dock-btn, .zoom-controls, .tool-dock) { border-radius: var(--r-sm); }
+.editor-mode .canvas-col :is(.zoom-controls, .tool-dock) { background: var(--card); box-shadow: 0 0 0 1px var(--line-2), var(--shadow-sm); }
+.layer-resources, .inspector-assistant {
+  flex: none;
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding: 14px;
+  background: color-mix(in srgb, var(--bg-2) 45%, var(--card));
+}
+.layer-resources button, .inspector-assistant button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.layer-resources > button svg, .inspector-assistant > button svg:last-child { margin-left: auto; }
+.inspector-assistant > button svg:first-child { color: var(--ai); }
+.layer-resources div, .inspector-assistant div { display: grid; gap: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.inspector-assistant div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.layer-resources div button, .inspector-assistant div button {
+  justify-content: center;
+  font-weight: 500;
+  background: var(--input);
+  height: 36px;
+  border-radius: var(--r-sm);
+}
+.layer-resources div button { height: auto; aspect-ratio: 1; padding: 6px; }
+.layer-resources img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.layer-resources button:hover, .inspector-assistant button:hover { color: var(--accent); }
+.layer-resources div button:hover, .inspector-assistant div button:hover { background: var(--accent-soft); }
+@media (max-height: 820px) {
+  .layer-resources div button:nth-child(n+5) { display: none; }
+}
+@media (max-height: 710px), (max-width: 1180px) {
+  .editor-mode .workspace .panel { margin: 0; border-block: none; border-radius: 0; }
+  .layer-resources, .inspector-assistant { display: none; }
+}
+}

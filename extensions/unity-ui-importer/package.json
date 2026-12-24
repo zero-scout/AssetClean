@@ -1,0 +1,13 @@
+{
+  "name": "com.assetclean.ui-importer",
+  "version": "0.5.0",
+  "displayName": "AssetClean UI Studio",
+  "description": "Import layered PSDs and AssetClean project packages into native Unity UGUI Prefabs with incremental re-import (preserving components and child GameObjects), reskin workflow, and local MCP server.",
+  "unity": "2021.3",
+  "author": {
+    "name": "AssetClean AI"
+  },
+  "dependencies": {
+    "com.unity.ugui": "1.0.0"
+  }
+}

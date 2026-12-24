@@ -1,0 +1,149 @@
+@layer feature {
+  .skin-start {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr);
+    align-content: center;
+    gap: clamp(24px, 4vh, 44px) clamp(28px, 4vw, 68px);
+    width: min(91%, 1260px);
+    min-height: 100%;
+    margin-inline: auto;
+    padding-block: clamp(28px, 6vh, 72px);
+  }
+  .skin-start.compact { width: 100%; min-height: auto; padding-block: 4px; gap: 24px; }
+  .skin-intro, .skin-feedback { grid-column: 1 / -1; }
+  .skin-intro h2 { margin: 0; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.2; letter-spacing: -.035em; }
+  .skin-intro span { color: var(--accent); }
+  .skin-start p { margin: 0; font-size: var(--text-base); color: var(--text-2); line-height: 1.7; }
+  .skin-intro p { margin-top: 12px; font-size: var(--text-md); }
+  .skin-start h3 { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--text); font-size: var(--text-xl); letter-spacing: -.02em; }
+  .skin-samples, .skin-drop { display: grid; align-content: center; gap: 14px; min-width: 0; }
+  .skin-sample-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 20px); margin-top: 4px; }
+  .skin-sample {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    color: var(--text);
+    background: var(--card);
+    transition: border-color .16s, box-shadow .16s, transform .16s;
+  }
+  .skin-sample > span { display: block; overflow: hidden; aspect-ratio: 16/9; }
+  .skin-sample img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .24s; }
+  .skin-sample strong { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-size: var(--text-md); }
+  .skin-sample .icon, .skin-drop h3 .icon { color: var(--accent-strong); }
+  .skin-sample:enabled:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .skin-sample:enabled:hover img { transform: scale(1.025); }
+  .skin-sample:enabled:active { transform: translateY(0); }
+  .skin-drop {
+    justify-items: start;
+    padding: clamp(18px, 2.4vw, 36px);
+    border: 1px dashed var(--line-2);
+    border-radius: var(--r-md);
+    background: var(--card);
+  }
+  .skin-start.images-first .skin-drop, .skin-drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .skin-import-buttons, .skin-feedback > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .skin-drop details { min-width: 0; margin-top: 4px; color: var(--text-2); font-size: var(--text-sm); }
+  .skin-drop summary { padding-block: 6px; color: var(--accent-strong); cursor: pointer; }
+  .skin-drop details p { margin: 6px 0; font-size: inherit; overflow-wrap: anywhere; }
+  .skin-drop a { color: var(--accent-strong); }
+  .skin-feedback { display: grid; gap: 8px; color: var(--text-3); font-size: var(--text-sm); }
+  .skin-start .skin-import-error { padding: 10px 14px; border-radius: var(--r-sm); color: var(--err-text); background: var(--err-soft); overflow-wrap: anywhere; }
+  .skin-template-list { display: grid; gap: 8px; }
+  .skin-template-list .ui-button { justify-content: flex-start; min-width: 0; height: auto; padding-block: 10px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .skin-issues { padding-left: 18px; margin: 0; line-height: 1.8; color: var(--text-2); overflow-wrap: anywhere; }
+  .skin-page-workspace { height: 100%; }
+  .skin-preset-bar { display: flex; flex-wrap: wrap; align-items: center; flex-basis: 100%; gap: 6px; }
+  .skin-preset-bar [data-testid="skin-compare"] { margin-inline-start: auto; }
+  .skin-frame-preset { width: 100%; margin-top: 8px; }
+  .skin-slice { margin-top: 8px; font-size: var(--text-sm); color: var(--text-2); }
+  .skin-mode .panel-head .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .skin-mode .skin-previews figure, .skin-mode .preview-box { min-width: 0; min-height: 0; }
+  .skin-mode .preview-box { width: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .skin-mode .skin-preview { display: block; object-fit: contain; min-width: 0; min-height: 0; }
+  .skin-grid-filter { min-width: 0; width: min(100%, 220px); height: 34px; padding-inline: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); border-radius: var(--r-sm); }
+  .skin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(148px, 100%), 1fr));
+    gap: 12px;
+    align-content: start;
+    min-height: 0;
+    padding: 12px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .skin-grid p { grid-column: 1 / -1; color: var(--text-2); }
+  .skin-tile {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--card);
+    padding: 9px;
+    text-align: left;
+    color: var(--text);
+  }
+  .skin-tile:enabled:hover { border-color: var(--accent-line); }
+  .skin-tile[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .skin-tile > .checker { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--r-sm); }
+  .skin-thumbnail { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: 120px; padding: 4px; }
+  .skin-tile strong { display: -webkit-box; overflow: hidden; font-size: var(--text-sm); line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .skin-tile small { color: var(--text-3); font-size: var(--text-xs); }
+  .skin-tile .replaced-dot { display: inline-block; margin-right: 5px; }
+  @media (max-width: 1150px) {
+    .studio-shell[data-studio="skin"] .studio-command :is(span, kbd) { display: none; }
+    .studio-shell[data-studio="skin"] .studio-actions { gap: 2px; }
+    .studio-shell[data-studio="skin"] .studio-actions .ui-button { padding-inline: 7px; }
+  }
+  @media (max-width: 899px) {
+    .studio-shell[data-studio="skin"] .studio-actions { display: none; }
+    .skin-start, .skin-start.compact { grid-template-columns: minmax(0, 1fr); max-width: 610px; gap: 22px; }
+    .skin-start.images-first .skin-samples { order: 1; }
+    .skin-start.images-first .skin-feedback { order: 2; }
+    .skin-samples, .skin-drop { gap: 10px; }
+    .skin-sample strong { padding: 12px; font-size: var(--text-base); }
+    .skin-start .ui-button, .skin-mode :is(.skin-actions, .skin-preset-bar, .skin-mobile-actions) button, .skin-mode .skin-frame-preset { min-height: 44px; }
+    .skin-mode .skin-mobile-actions { grid-template-columns: minmax(0, 1fr); }
+    .skin-mode .skin-mobile-actions > button { justify-content: center; }
+    .skin-mode .inspector { max-width: 520px; width: 100%; margin-inline: auto; }
+    .skin-mode .skin-previews { max-width: 320px; }
+  }
+  @media (max-width: 899px) and (min-height: 560px) {
+    .skin-region:has(.skin-selection) { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .skin-selection {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 14px 14px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+    }
+    .skin-selection .skin-thumbnail { height: 52px; }
+    .skin-selection > div { display: grid; gap: 4px; }
+    .skin-selection strong, .skin-selection > div span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .skin-selection > div span { font-size: var(--text-sm); color: var(--text-3); }
+    .skin-selection .ui-button { min-height: 44px; }
+  }
+  @media (max-height: 559px) {
+    .skin-selection { display: none; }
+  }
+  @media (max-width: 420px) {
+    .skin-intro p { font-size: var(--text-base); }
+    .skin-start h3 { font-size: var(--text-lg); }
+    .skin-preset-bar .ui-button { padding-inline: 8px; }
+    .skin-import-buttons .ui-button { padding-inline: 10px; }
+    .skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skin-sample, .skin-sample img { transition: none; }
+    .skin-sample:enabled:is(:hover, :focus-visible), .skin-sample:enabled:hover img { transform: none; }
+  }
+}

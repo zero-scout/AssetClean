@@ -1,0 +1,80 @@
+@layer feature {
+  .skin-mode .skin-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .skin-mode .skin-actions button { min-width: 0; gap: 5px; padding-inline: 4px; }
+  .skin-mode .skin-actions .skin-action-guide {
+    grid-column: 1 / -1; margin: 0; color: var(--accent-strong); background: var(--accent-soft);
+    padding: 8px 10px; font-size: var(--text-xs); line-height: var(--leading-body);
+    border-radius: var(--r-sm); overflow-wrap: anywhere;
+  }
+  .skin-mode .skin-actions .skin-save-png { grid-column: 1 / -1; }
+  .skin-mode .skin-actions .btn-ghost { grid-column: 1 / -1; }
+
+  .skin-ai { display: grid; gap: 14px; min-width: 0; overflow-wrap: anywhere; }
+  .skin-ai p { margin: 0; color: var(--text-3); font-size: var(--text-sm); }
+  .skin-ai-file, .skin-ai-charge { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+  .skin-ai-file > strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .skin-ai-file > span { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--text-3); }
+  .skin-ai-file .skin-ai-shared { color: var(--warn-text); }
+  .skin-ai-file .skin-save-png { margin-inline-start: auto; }
+  .skin-ai-setup, .skin-ai-compare { display: grid; align-items: stretch; gap: 16px; }
+  .skin-ai-setup { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+  .skin-ai-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skin-ai-picture { display: grid; gap: 8px; margin: 0; min-width: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .skin-ai-picture figcaption { font-weight: 600; }
+  .skin-ai-picture .checker {
+    /* 竖长背景的固有尺寸不能参与计算右侧选项的行高。 */
+    contain: size;
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    min-height: 170px;
+    padding: 8px;
+  }
+  .skin-ai-compare .checker { height: clamp(180px, 40dvh, 380px); }
+  .skin-ai-picture canvas { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+  .skin-ai-compare[data-full-size="true"] .checker { display: block; overflow: auto; overscroll-behavior: contain; }
+  .skin-ai-compare[data-full-size="true"] canvas { width: auto; height: auto; margin-inline: auto; }
+  .skin-ai-options { display: grid; gap: 8px; align-content: start; }
+  .skin-ai-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .skin-ai-styles button { padding-inline: 2px; }
+  .skin-ai-styles [aria-pressed="true"] { color: var(--ai-strong); background: var(--ai-soft); border-color: var(--ai); }
+  .skin-ai-detail { font-size: var(--text-sm); color: var(--text-2); }
+  .skin-ai-options label { display: grid; gap: 6px; margin-top: 4px; font-size: var(--text-sm); }
+  .skin-ai-options textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    padding: 8px 10px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-2);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+  }
+  .skin-ai-charge, .skin-ai-error { padding: 10px 12px; border-radius: var(--r-sm); }
+  .skin-ai-charge { background: var(--bg-2); color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .skin-ai-privacy { flex: 1 1 244px; align-self: center; color: var(--text-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+  .skin-ai-error { background: var(--err-soft); color: var(--err-text); }
+  .skin-ai-progress { display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; color: var(--text-2); }
+  @media (max-width: 680px) {
+    .skin-ai, .skin-ai-setup, .skin-ai-compare { gap: 10px; }
+    .skin-ai-setup { grid-template-columns: minmax(0, 1fr); }
+    .skin-ai-setup .checker { min-height: 0; height: clamp(96px, 18dvh, 175px); }
+    .skin-ai-compare .checker { height: clamp(180px, 33dvh, 300px); padding: 4px; }
+    .skin-ai-styles { gap: 6px; }
+    .skin-ai-file button, .skin-ai-styles button, .ui-dialog:has(.skin-ai) .ui-dialog-foot button { min-height: 44px; }
+    .ui-dialog:has(.skin-ai) .ui-dialog-foot { gap: 6px; padding: 10px 12px; }
+    .skin-ai-privacy { flex-basis: 100%; }
+    .ui-dialog:has(.skin-ai) .ui-dialog-foot button { padding-inline: 8px; }
+    .ui-dialog:has(.skin-ai) .ui-dialog-body { padding: 12px; }
+  }
+  @media (max-width: 360px) {
+    .skin-ai-styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

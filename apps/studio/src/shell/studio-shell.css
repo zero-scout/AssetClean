@@ -1,0 +1,35 @@
+@layer shell {
+  .studio-shell { display: grid; height: 100dvh; grid-template-rows: 48px minmax(0, 1fr); color: var(--text); background: var(--bg); }
+  .studio-topbar { position: relative; z-index: var(--z-sticky); display: flex; align-items: center; gap: 8px; min-width: 0; padding-inline: clamp(14px, 2vw, 30px); border-bottom: 1px solid var(--line-2); background: var(--bg); }
+  .studio-brand { display: inline-flex; flex: none; align-items: center; gap: 8px; margin-inline-end: 4px; color: var(--text); font-size: var(--text-md); font-weight: 700; text-decoration: none; }
+  .studio-crumbs { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; color: var(--text-3); font-size: var(--text-sm); white-space: nowrap; }
+  .studio-crumbs a { overflow: hidden; color: var(--text-2); text-decoration: none; text-overflow: ellipsis; }
+  .studio-crumbs a:first-child { flex: none; }
+  .studio-crumbs a:hover, .studio-brand:hover { color: var(--accent-strong); }
+  .studio-crumbs h1 { flex: none; margin: 0; color: var(--text); font-size: var(--text-base); font-weight: 650; line-height: var(--leading-tight); }
+  /* 重绘图标时，按下和松开仍落在同一个按钮上。 */
+  .studio-topbar button .icon { pointer-events: none; }
+  .studio-actions, .studio-command { display: inline-flex; flex: none; align-items: center; gap: 6px; }
+  .studio-command { justify-content: center; min-height: 34px; padding-inline: 10px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-2); background: var(--card); font-size: var(--text-sm); }
+  .studio-command:hover { background: var(--active); }
+  .studio-command kbd { padding-inline-start: 5px; font-family: var(--mono); font-size: var(--text-xs); }
+  .studio-content { position: relative; min-width: 0; min-height: 0; overflow: auto; }
+
+  @media (max-width: 1100px) {
+    .studio-brand span, .studio-command span { display: none; }
+  }
+  @media (max-width: 620px) {
+    .studio-topbar { gap: 4px; padding-inline: 6px; }
+    .studio-brand { margin: 0; }
+    .studio-crumbs { gap: 2px; }
+    .studio-command { width: 30px; padding: 0; }
+    .studio-command kbd { display: none; }
+    .studio-guide { width: 30px; padding: 0; }
+    .studio-guide span { display: none; }
+  }
+  @media (max-width: 420px) {
+    .studio-crumbs { display: grid; grid-template-columns: auto auto minmax(0, 1fr); }
+    .studio-crumbs > svg:last-of-type { display: none; }
+    .studio-crumbs h1 { grid-column: 1 / -1; }
+  }
+}

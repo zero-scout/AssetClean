@@ -1,0 +1,96 @@
+@layer feature {
+.wb-plans-modal-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 22px; }
+.wb-plans-view-tabs { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+.wb-plans-view-tabs button { flex: none; height: 32px; padding: 0 16px; border: 0; border-radius: 999px; color: var(--text-2); background: transparent; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+.wb-plans-view-tabs button:hover { color: var(--text); }
+
+.wb-plans-modal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pay-cycle-pill { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+.pay-cycle-pill button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; padding: 0 13px; border: 0; border-radius: 999px; color: var(--text-2); background: transparent; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+.pay-cycle-pill button:hover { color: var(--text); }
+.wb-plans-view-tabs button.on, .pay-cycle-pill button.on { color: var(--text); background: var(--card); box-shadow: var(--shadow-xs); }
+:root[data-theme="dark"] :is(.wb-plans-view-tabs, .pay-cycle-pill) button.on { background: var(--active); }
+.pay-save-blue { font-style: normal; color: var(--accent-strong); font-weight: 700; font-size: var(--text-sm); }
+.pay-save-warm { font-style: normal; color: var(--ai); font-weight: 700; font-size: var(--text-sm); }
+.wb-plans-redeem-btn { height: 36px; padding: 0 13px; border-radius: 999px; font-size: var(--text-sm); font-weight: 600; }
+
+.wb-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wb-plans.wb-plans-four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wb-plan { display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); transition: border-color 0.16s, box-shadow 0.16s; }
+.wb-plan:hover { border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.wb-plan.highlight { border: 1.5px solid var(--primary); background: linear-gradient(180deg, var(--accent-soft) 0%, var(--card) 42%); box-shadow: var(--shadow-md); }
+
+.wb-plan-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; }
+.wb-plan-top strong { font-family: var(--display); font-size: var(--text-md); font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+.wb-plan-badge { flex: none; padding: 2px 9px; border-radius: 999px; font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
+.wb-plan-badge.cur { color: var(--text-2); background: var(--bg-2); }
+.wb-plan-badge.pro { color: var(--accent-strong); background: var(--accent-soft); }
+.wb-plan-badge.warm { color: var(--ai); background: var(--ai-soft); }
+
+.wb-plan-lead-copy { margin: -8px 0 0; color: var(--text-3); font-size: var(--text-sm); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-plan-price-wrap { display: grid; gap: 4px; }
+.wb-plan-price { display: flex; align-items: baseline; gap: 4px; margin: 0; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.wb-plan-price b { font-size: var(--text-xl); font-weight: 800; letter-spacing: -0.035em; color: var(--text); line-height: 1; }
+.wb-plan-price small { font-size: var(--text-sm); font-weight: 500; color: var(--text-3); }
+.wb-plan-subprice { color: var(--text-3); font-size: var(--text-sm); font-variant-numeric: tabular-nums; min-height: 17px; }
+
+/* 中层视觉锚点：核心量化数字条（1 秒横向比对四档差异） */
+.wb-plan-metrics { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 11px; border-radius: 12px; background: var(--bg-2); font-variant-numeric: tabular-nums; }
+.wb-plan.highlight .wb-plan-metrics { background: var(--accent-soft); }
+.wb-plan-metric-item { display: inline-flex; align-items: baseline; gap: 1px; white-space: nowrap; }
+.wb-plan-metric-item b { font-size: var(--text-sm); font-weight: 700; color: var(--text); }
+.wb-plan-metric-item em { font-style: normal; font-size: var(--text-sm); color: var(--text-3); }
+
+.wb-plan-action-slot { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.wb-plan-cta-pill { border-radius: 999px; height: 38px; font-size: var(--text-sm); font-weight: 600; }
+.wb-plan-action-slot .btn-outline,
+.pack-tile .btn-outline { color: var(--text); background: transparent; border: 1px solid var(--line-2); }
+.wb-plan-action-slot .btn-outline:hover:not(:disabled),
+.pack-tile .btn-outline:hover:not(:disabled) { background: var(--bg-2); border-color: var(--text-3); }
+.wb-plan-action-slot .btn-soft { color: var(--text-2); background: var(--bg-2); border-color: transparent; }
+.wb-plan-action-slot .btn-soft:disabled { opacity: 0.72; color: var(--text-3); }
+
+.wb-plan-bullets { display: grid; flex: 1; align-content: start; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.wb-plan-bullets li { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: var(--text-sm); line-height: 1.4; }
+.wb-plan-bullets li .icon { flex: none; color: var(--text-3); }
+.wb-plan.highlight .wb-plan-bullets li .icon { color: var(--primary); }
+
+/* 弹窗底栏：单行极简信任注脚 + Tab 快速切换 */
+.wb-plans-modal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text-3); font-size: var(--text-sm); }
+.wb-plans-switch-link { padding: 0; border: 0; background: transparent; color: var(--accent-strong); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.wb-plans-switch-link:hover { text-decoration: underline; }
+
+/* Tab 2：体验卡与永久点数加油包（宽敞独立视图） */
+.wb-plans-packs-panel { display: grid; gap: 18px; }
+.trial-hero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; border: 1px solid var(--ai-line); border-radius: 20px; background: var(--ai-soft); }
+.trial-hero-info { display: grid; gap: 5px; }
+.trial-hero-title { display: flex; align-items: center; gap: 10px; }
+.trial-hero-title strong { font-family: var(--display); font-size: var(--text-md); font-weight: 700; color: var(--text); }
+.trial-hero-info p { margin: 0; color: var(--text-2); font-size: var(--text-sm); }
+.trial-hero-metrics { display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.trial-hero-metrics b { font-size: var(--text-md); font-weight: 800; color: var(--ai); }
+.trial-hero-metrics span { font-size: var(--text-sm); font-weight: 600; color: var(--text-2); }
+.trial-hero-action { display: flex; align-items: center; gap: 14px; }
+.trial-hero-price { font-family: var(--display); font-size: var(--text-xl); font-weight: 800; letter-spacing: -0.03em; color: var(--ai); font-variant-numeric: tabular-nums; }
+.trial-cta-btn { padding: 0 22px; }
+
+.packs-three-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pack-tile { display: flex; flex-direction: column; gap: 12px; padding: 24px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); transition: border-color 0.16s, box-shadow 0.16s; }
+.pack-tile:hover { border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.pack-tile.featured { border: 1.5px solid var(--primary); background: linear-gradient(180deg, var(--accent-soft) 0%, var(--card) 48%); box-shadow: var(--shadow-md); }
+.pack-tile-top { display: flex; align-items: center; justify-content: space-between; min-height: 22px; font-size: var(--text-sm); font-weight: 600; color: var(--text-2); }
+.pack-tile-points { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.pack-tile-points b { font-family: var(--display); font-size: var(--text-xl); font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.05; }
+.pack-tile-points small { font-size: var(--text-sm); font-weight: 600; color: var(--text-3); }
+.pack-tile-price { display: flex; align-items: baseline; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.pack-tile-price strong { font-family: var(--display); font-size: var(--text-lg); font-weight: 700; color: var(--text); }
+.pack-tile-price span { font-size: var(--text-sm); color: var(--text-3); }
+.pack-tile-perk { margin: 0 0 4px; color: var(--text-2); font-size: var(--text-sm); line-height: 1.5; flex: 1; }
+
+@media (max-width: 1040px) {
+  .wb-plans.wb-plans-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .wb-plans, .wb-plans.wb-plans-four, .packs-three-grid { grid-template-columns: minmax(0, 1fr); }
+}
+}

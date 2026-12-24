@@ -1,0 +1,24 @@
+{
+  "name": "cocos2x-ui-importer",
+  "version": "0.5.0",
+  "description": "AssetClean AI (Cocos Creator 2.x)：PSD 导入 Prefab、改稿增量重导、换皮回流与本机 MCP 服务",
+  "author": "AssetClean AI",
+  "main": "source/main.js",
+  "main-menu": {
+    "Developer/AssetClean UI (2.x)/打开面板（导入 · 换皮 · MCP）": {
+      "message": "cocos2x-ui-importer:open"
+    }
+  },
+  "panel": {
+    "main": "source/panel/index.js",
+    "type": "dockable",
+    "title": "AssetClean UI 2.x",
+    "width": 580,
+    "height": 620,
+    "min-width": 420,
+    "min-height": 360
+  },
+  "scripts": {
+    "test": "node --test tests/cocos2x.test.cjs"
+  }
+}

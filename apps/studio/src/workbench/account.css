@@ -1,0 +1,79 @@
+/* 设置 → 个人资料与订单（登录后才加载）。类名都以 acs- 开头；晚于 styles.css 加载 */
+@layer feature {
+#orders { scroll-margin-top: 24px; }
+.acs-side { display: flex; flex: none; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.acs-badge { display: inline-flex; flex: none; align-items: center; gap: 4px; height: 22px; margin-left: 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--text-2); background: var(--hover); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; }
+.acs-side .acs-badge,
+.acs-order-head .acs-badge { margin-left: 0; }
+.acs-badge.ok { border-color: var(--ok-line); color: var(--ok); background: var(--ok-soft); }
+.acs-badge.warn { border-color: var(--warn-line); color: var(--warn-text); background: var(--warn-soft); }
+.acs-badge.err { border-color: var(--err-line); color: var(--err-text); background: var(--err-soft); }
+.acs-badge.muted { border-color: var(--line); color: var(--text-3); background: var(--bg-2); }
+.acs-stack { flex-wrap: wrap; }
+.acs-inline { display: flex; align-items: center; gap: 8px; }
+.acs-input { width: 240px; max-width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 8px; outline: 0; color: var(--text); background: var(--input); font-size: var(--text-sm); }
+.acs-input:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.acs-form { display: grid; gap: 12px; padding: 14px 0 16px; }
+.acs-field { display: grid; gap: 6px; max-width: 320px; }
+.acs-field > span { color: var(--text-2); font-size: var(--text-sm); font-weight: 600; }
+.acs-field .acs-input { width: 100%; }
+.acs-note { margin: 0; padding: 0 0 14px; font-size: var(--text-sm); line-height: 1.6; }
+.acs-form .acs-note { padding: 0; }
+.acs-note.ok { color: var(--ok); }
+.acs-note.info { color: var(--text-2); }
+.acs-note.err { color: var(--err-text); }
+.acs-note.warn { color: var(--warn-text); }
+.acs-meter { display: grid; flex: 1; gap: 8px; min-width: 0; }
+.acs-meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.acs-meter-top span { color: var(--text-2); font-size: var(--text-sm); }
+.acs-meter-bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--active); }
+.acs-meter-bar i { display: block; height: 100%; border-radius: 999px; background: var(--text-2); }
+.acs-meter-bar.full i { background: var(--err); }
+.acs-meter-note { color: var(--text-3); font-size: var(--text-sm); line-height: 1.6; }
+.acs-orders { display: grid; margin: 0; padding: 0; list-style: none; }
+.acs-order-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.acs-order-row:first-child { border-top: 0; }
+.acs-order-main { display: grid; flex: 1; gap: 6px; min-width: 0; }
+.acs-order-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acs-order-title { color: var(--text); font-size: var(--text-base); font-weight: 600; }
+.acs-order-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--text-3); font-size: var(--text-xs); }
+.acs-order-no { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.acs-order-code { padding: 1px 6px; border-radius: var(--r-sm); color: var(--text-2); background: var(--bg-2); font-family: var(--mono); font-size: var(--text-xs); user-select: all; }
+.acs-order-copy { color: var(--accent-strong); font-size: var(--text-xs); font-weight: 500; }
+.acs-order-time { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.acs-order-side { display: flex; flex: none; align-items: center; gap: 12px; }
+.acs-order-amount { color: var(--text); font-size: var(--text-base); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acs-order-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.acs-order-row.is-expired .acs-order-title { color: var(--text-2); }
+.acs-orders-expired-wrap { padding-top: 8px; }
+.acs-orders-expired-wrap.has-active { border-top: 1px solid var(--line); }
+.acs-orders-toggle { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: var(--r-sm); color: var(--text-3); background: transparent; font-size: var(--text-sm); font-weight: 500; transition: color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard); }
+.acs-orders-toggle:hover { color: var(--text); background: var(--hover); }
+.acs-orders-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.acs-orders-chevron { flex: none; transition: transform var(--dur-fast) var(--ease-standard); }
+.acs-orders-chevron.open { transform: rotate(180deg); }
+.acs-orders-expired { margin-top: 4px; }
+.acs-history { display: grid; gap: 8px; padding: 14px 0 16px; font-size: var(--text-sm); }
+.acs-history > strong { font-size: var(--text-base); font-weight: 600; }
+.acs-history-empty { color: var(--text-3); }
+.acs-history ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.acs-history li { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(88px, auto); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--text-2); }
+.acs-history li:first-child { border-top: 0; }
+.acs-history time { color: var(--text); font-variant-numeric: tabular-nums; }
+.acs-history-item { color: var(--text); font-weight: 500; }
+.acs-history-source { color: var(--text-3); text-align: right; }
+.acs-danger { border-color: var(--err-line); }
+.acs-danger h3 { color: var(--err-text); }
+.acs-delete { display: grid; gap: 12px; font-size: var(--text-base); line-height: 1.7; }
+.acs-delete p { margin: 0; color: var(--text-2); }
+.acs-delete ul { margin: 0; padding-left: 20px; color: var(--text); }
+.acs-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+@media (max-width: 640px) {
+  .acs-order-row { flex-direction: column; align-items: flex-start; }
+  .acs-order-side { width: 100%; justify-content: space-between; }
+  .acs-history li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .acs-history-source { text-align: left; }
+  .acs-inline { width: 100%; }
+  .acs-inline .acs-input { flex: 1; width: auto; }
+}
+}

@@ -1,0 +1,29 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.5.0",
+  "FriendlyName": "AssetClean UI Studio",
+  "Description": "Import PSD and AssetClean UIIR packages into Unreal Engine UMG Widget Blueprints with incremental re-import, lossless reskin round-trip, and a local 8-tool MCP server.",
+  "Category": "UI",
+  "CreatedBy": "AssetClean AI",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": "",
+  "CanContainContent": false,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "AssetCleanUIRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "AssetCleanUIEditor",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

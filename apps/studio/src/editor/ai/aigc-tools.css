@@ -1,0 +1,84 @@
+/* AI 工具面板（换皮、翻译、拆图层、抠图、放大、快捷功能，以及生图的新增部分）共用的样式。按需加载，晚于 styles.css 和 shell.css。类名都以 aig- 开头。 */
+@layer feature {
+.aig-foot { flex-wrap: wrap; }
+.aig-legal { flex: 1 1 100%; margin: 0; color: var(--text-3); font-size: var(--text-sm); line-height: 1.5; }
+.aig-body .fld-label small, .aig-recent .fld-label small { font-size: var(--text-sm); }
+.aig-self-start { justify-self: start; }
+.aig-empty { margin: 0; padding: 12px; border: 1px dashed var(--line-2); border-radius: var(--r-md); color: var(--text-3); font-size: var(--text-sm); line-height: 1.6; text-align: center; }
+.aig-tag { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: var(--r-pill); color: var(--text-2); background: var(--active); font-size: var(--text-sm); font-style: normal; font-weight: 500; line-height: 18px; vertical-align: 1px; }
+.aig-source { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.aig-thumb-lg { width: 56px; height: 56px; }
+.aig-file { position: relative; cursor: pointer; }
+.aig-refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.aig-ref { position: relative; display: grid; flex: none; place-items: center; width: 64px; height: 64px; overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--r-md); background-color: var(--thumb); }
+.aig-ref img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.aig-ref-add { border-style: dashed; color: var(--text-3); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.aig-ref-add:hover { border-color: var(--accent); color: var(--accent); }
+.aig-ref-x { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: var(--r-pill); color: var(--on-accent); background: color-mix(in srgb, var(--code-bg) 75%, transparent); }
+.aig-ref-x:hover { background: var(--code-bg); }
+.aig-summary { display: grid; gap: 8px; }
+.aig-summary-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--text-2); font-size: var(--text-sm); }
+.aig-summary-row strong { color: var(--text); font-size: var(--text-base); font-weight: 600; }
+.aig-summary-row .err { color: var(--err-text); }
+.aig-meter { height: 6px; overflow: hidden; border-radius: var(--r-pill); background: var(--active); }
+.aig-meter i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--text-2); transition: width 0.3s; }
+.aig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.aig-grid.one { grid-template-columns: minmax(0, 1fr); }
+.aig-cell { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.aig-cell.err { border-color: var(--err-line); background: var(--err-soft); }
+.aig-cell-box { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-3); background-color: var(--card); font-size: var(--text-sm); text-align: center; }
+.aig-cell-box img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.aig-cell-box.clickable { cursor: zoom-in; }
+.aig-cell-box > span { display: grid; justify-items: center; gap: 6px; padding: 8px; }
+.aig-cell .aig-actions .btn { flex: 1 1 auto; padding: 0 8px; }
+.aig-cell-msg { margin: 0; color: var(--err-text); font-size: var(--text-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.aig-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.aig-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); }
+.aig-row.err { border-color: var(--err-line); background: var(--err-soft); }
+.aig-row .aig-recent-text strong { font-weight: 500; }
+.aig-row .aig-recent-text small.err { color: var(--err-text); }
+.aig-row-state { display: inline-flex; flex: none; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--text-sm); }
+.aig-row-state.ok { color: var(--ok); }
+.aig-row-state.err { color: var(--err-text); }
+.aig-skipped { margin: 0; padding: 8px 10px; border: 1px solid var(--warn-line); border-radius: var(--r-sm); color: var(--warn-text); background: var(--warn-soft); font-size: var(--text-sm); line-height: 1.6; }
+.aig-skipped summary { cursor: pointer; }
+.aig-scope-list { border-color: var(--line); color: var(--text-2); background: var(--bg-2); }
+.aig-skipped ul { display: grid; gap: 2px; margin: 6px 0 0; padding-left: 18px; }
+.aig-plan { margin: 0; color: var(--text); font-size: var(--text-base); font-weight: 600; line-height: 1.6; }
+.aig-warn { margin: 0; padding: 8px 10px; border: 1px solid var(--warn-line); border-radius: var(--r-sm); color: var(--warn-text); background: var(--warn-soft); font-size: var(--text-sm); line-height: 1.6; }
+.aig-fineprint { margin: 0; color: var(--text-3); font-size: var(--text-sm); line-height: 1.6; }
+.aig-info { margin: 0; padding: 9px 12px; border-radius: var(--r-md); color: var(--text-2); background: var(--bg-2); font-size: var(--text-sm); line-height: 1.65; }
+.aig-preview-static { cursor: default; }
+.aig-stage { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background-color: var(--card); }
+.aig-stage img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.aig-box { position: absolute; padding: 0; border: 1.5px solid var(--accent); border-radius: var(--r-sm); background: transparent; }
+.aig-box.off { border-style: dashed; border-color: var(--text-3); opacity: 0.6; }
+.aig-box.on { background: var(--accent-soft); }
+.aig-box span { position: absolute; top: 0; left: 0; max-width: 100%; padding: 0 4px; overflow: hidden; border-radius: 0 0 var(--r-sm) 0; color: var(--on-accent); background: var(--primary); font-size: var(--text-sm); line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.aig-box.off span { background: var(--text-3); }
+.aig-layer { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); }
+.aig-layer input[type="checkbox"] { flex: none; width: 15px; height: 15px; accent-color: var(--accent); }
+.aig-layer .fld-input { flex: 1; min-width: 0; height: 28px; }
+.aig-layer .aig-tag { flex: none; margin: 0; }
+.aig-check { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: var(--text-sm); cursor: pointer; }
+.aig-check input { width: 15px; height: 15px; accent-color: var(--accent); }
+.aig-select-row { display: flex; align-items: center; gap: 8px; }
+.aig-select-row .select { flex: 1; min-width: 0; }
+.aig-confirm .btn { flex: none; }
+.aig-quick { display: grid; gap: 6px; }
+.aig-quick-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text); background: var(--card); text-align: left; }
+.aig-quick-item:hover:not(:disabled) { border-color: var(--accent-line); background: var(--accent-soft); }
+.aig-quick-item:disabled { color: var(--text-3); cursor: not-allowed; }
+.aig-quick-item.on { border-color: var(--accent-line); background: var(--accent-soft); }
+.aig-quick-item .cap-icon { width: 30px; height: 30px; color: var(--accent-strong); background: var(--accent-soft); }
+.aig-quick-item > span:nth-child(2) { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.aig-quick-item strong { font-size: var(--text-sm); }
+.aig-quick-item small { color: var(--text-3); font-size: var(--text-sm); }
+.aig-quick-cost { flex: none; color: var(--text-3); font-size: var(--text-sm); }
+.aig-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.aig-state-label { color: var(--text-2); font-size: var(--text-sm); font-weight: 600; text-align: center; }
+@media (max-width: 480px) {
+  .aig-grid { grid-template-columns: minmax(0, 1fr); }
+  .aig-states { grid-template-columns: minmax(0, 1fr); }
+}
+}

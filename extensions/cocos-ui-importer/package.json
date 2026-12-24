@@ -1,0 +1,124 @@
+{
+  "name": "cocos-ui-importer",
+  "version": "0.5.0",
+  "private": true,
+  "package_version": 2,
+  "description": "Cocos UI Studio：PSD 导入为 Prefab（再次导入更新同一个 Prefab），给已有 Prefab 换皮，MCP 服务给 AI 客户端调用",
+  "author": "Cocos UI Studio",
+  "editor": ">=3.8.0 <3.9.0",
+  "main": "./source/main.js",
+  "panels": {
+    "default": {
+      "title": "Cocos UI Studio",
+      "type": "dockable",
+      "main": "source/panels/default",
+      "size": {
+        "min-width": 420,
+        "min-height": 360,
+        "width": 600,
+        "height": 640
+      }
+    }
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "Develop/Cocos UI Studio",
+        "label": "打开面板（导入 / 换皮 / MCP）",
+        "message": "open-panel"
+      }
+    ],
+    "messages": {
+      "open-panel": {
+        "methods": [
+          "openPanel"
+        ]
+      },
+      "preview-package": {
+        "methods": [
+          "previewPackage"
+        ]
+      },
+      "import-package": {
+        "methods": [
+          "importPackage"
+        ]
+      },
+      "run-spike": {
+        "methods": [
+          "runSpike"
+        ]
+      },
+      "export-skin-template": {
+        "methods": [
+          "exportSkinTemplate"
+        ]
+      },
+      "apply-skin": {
+        "methods": [
+          "applySkin"
+        ]
+      },
+      "export-skin-psd": {
+        "methods": [
+          "exportSkinPsd"
+        ]
+      },
+      "check-skin-psd": {
+        "methods": [
+          "checkSkinPsd"
+        ]
+      },
+      "apply-skin-psd": {
+        "methods": [
+          "applySkinPsd"
+        ]
+      },
+      "reveal-path": {
+        "methods": [
+          "revealPath"
+        ]
+      },
+      "preview-psd": {
+        "methods": [
+          "previewPsd"
+        ]
+      },
+      "import-psd": {
+        "methods": [
+          "importPsd"
+        ]
+      },
+      "mcp-status": {
+        "methods": [
+          "mcpStatus"
+        ]
+      },
+      "mcp-start": {
+        "methods": [
+          "mcpStart"
+        ]
+      },
+      "mcp-stop": {
+        "methods": [
+          "mcpStop"
+        ]
+      },
+      "mcp-write-client-config": {
+        "methods": [
+          "mcpWriteClientConfig"
+        ]
+      }
+    },
+    "scene": {
+      "script": "./source/scene.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/mapping.test.cjs tests/importer.test.cjs tests/scene.test.cjs tests/skin.test.cjs tests/mcp.test.cjs",
+    "spike": "node source/print-spike-checklist.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

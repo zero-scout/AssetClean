@@ -1,0 +1,9 @@
+/* AI 声音面板（按需加载，晚于 styles.css 和 shell.css）。类名都以 aig- 开头。 */
+@layer feature {
+.aig-player { display: block; width: 100%; height: 36px; }
+.aig-recent .aig-audio-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.aig-audio-list li { display: grid; gap: 8px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.aig-audio-list .btn { justify-self: start; text-decoration: none; }
+.aig-fineprint.err { color: var(--err-text); }
+.aig-actions a.btn { text-decoration: none; }
+}

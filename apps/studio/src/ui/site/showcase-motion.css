@@ -1,0 +1,13 @@
+@layer feature {
+.drs-old{position:absolute;inset:0;}
+.drs-tag{position:absolute;bottom:12px;padding:4px 9px;border-radius:var(--r-sm);color:var(--palette-white);background:color-mix(in srgb,var(--palette-slate-2) 72%,transparent);font-size:var(--text-sm);font-weight:600;backdrop-filter:blur(6px);pointer-events:none;}
+.drs-tag.left{left:14px;}.drs-tag.right{right:14px;}
+.drs-handle{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--palette-white);box-shadow:0 0 0 1px color-mix(in srgb,var(--palette-black) 20%,transparent);pointer-events:none;}
+.drs-knob{position:absolute;pointer-events:none;top:50%;display:grid;place-items:center;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;color:var(--palette-graphite-1);background:var(--palette-white);box-shadow:0 6px 18px color-mix(in srgb,var(--palette-black) 30%,transparent);}
+.cu-sel-9slice-grid{position:absolute;inset:0;pointer-events:none;}
+.cu-sel-9slice-grid i{position:absolute;display:block;}
+.cu-sel-9slice-grid i:nth-child(1){top:24%;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--on-accent) 76%,transparent);}
+.cu-sel-9slice-grid i:nth-child(2){bottom:24%;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--on-accent) 76%,transparent);}
+.cu-sel-9slice-grid i:nth-child(3){left:16%;top:0;bottom:0;border-left:1.5px dashed color-mix(in srgb,var(--on-accent) 76%,transparent);}
+.cu-sel-9slice-grid i:nth-child(4){right:16%;top:0;bottom:0;border-left:1.5px dashed color-mix(in srgb,var(--on-accent) 76%,transparent);}
+}

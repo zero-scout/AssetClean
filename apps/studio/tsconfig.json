@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@ui": ["src/ui/primitives/index.ts"],
+      "@cocos-ui-studio/uiir": [
+        "../../packages/uiir/src/index.ts"
+      ],
+      "@cocos-ui-studio/psd-import": [
+        "../../packages/psd-import/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

@@ -1,0 +1,1140 @@
+[
+  {
+    "key": "forest",
+    "repo": "KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+    "commit": "84fa4e91af6a88989be7c99e0891cede11f2ca38",
+    "files": [
+      {
+        "name": "LICENSE.txt",
+        "sha": "db3b53b5425c48afc0f606bfc0de84e51d834e95",
+        "bytes": 1027
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_home_A_blue.gltf",
+        "sha": "885c5741a74ac355cdf136d7d6753d0ac0eb0568",
+        "bytes": 3090
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_home_A_blue.bin",
+        "sha": "e39e8b69221983fa326441b148cfe06318aa6720",
+        "bytes": 55348
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_home_B_red.gltf",
+        "sha": "836528131ecba18d36b1f59c3f5965471e89173b",
+        "bytes": 3087
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_home_B_red.bin",
+        "sha": "0a0659cb774ff22d7240a8459f00cef424fbea24",
+        "bytes": 82120
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_windmill_blue.gltf",
+        "sha": "e06dbffe42909541c9b918b8116f7eafea944135",
+        "bytes": 7328
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_windmill_blue.bin",
+        "sha": "3d64f2c27864643af0ffe571f96c77cea58da63a",
+        "bytes": 141680
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_watermill_red.gltf",
+        "sha": "1cf8fcf11b26e12c94b552c34d39c845f69554ee",
+        "bytes": 5230
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_watermill_red.bin",
+        "sha": "043d7323236af906039b27844236d0486eb4906d",
+        "bytes": 111336
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_tower_A_blue.gltf",
+        "sha": "db031eb0466f5e551837516b381cf32c1b46baab",
+        "bytes": 5047
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_tower_A_blue.bin",
+        "sha": "f97ed43cd0aa1527ffda15efa6e0cd03a484ca61",
+        "bytes": 112860
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_castle_blue.gltf",
+        "sha": "4bef1d6389808a1d9c9b0987dfb77292f65a4145",
+        "bytes": 3072
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_castle_blue.bin",
+        "sha": "b1c22c0fffc91d18d0d198d4d09eb9c0c890bdb9",
+        "bytes": 317732
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/green/building_market_green.gltf",
+        "sha": "c3b09e4ab2c5fef3806746cc468c62c1bd4fd057",
+        "bytes": 3094
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/green/building_market_green.bin",
+        "sha": "7a32a77f0e3b3ffc68559c3753f03aca404ad0f6",
+        "bytes": 152160
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/green/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_well_blue.gltf",
+        "sha": "f946bc0981abd4dfc7a303491f2ff9303362c2f3",
+        "bytes": 3083
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_well_blue.bin",
+        "sha": "318facf88857f72122f5f79d17a3ad04b7bb6360",
+        "bytes": 42340
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.gltf",
+        "sha": "0c230093dab0c16d5dd65974917fd95bd119eb04",
+        "bytes": 3053
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.bin",
+        "sha": "a3baf092cbc2c649bbfc40b9ffe81d6b27dd60ea",
+        "bytes": 3340
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.gltf",
+        "sha": "174c5b4181ccf0e0c7d6cbf143bd5f0c6d9b4cd4",
+        "bytes": 3056
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.bin",
+        "sha": "e548757b12d728fbe86291e86521624eedb014c0",
+        "bytes": 7368
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_A_medium.gltf",
+        "sha": "600b235aef16712e335e3dce695dd44cc8248f50",
+        "bytes": 3066
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_A_medium.bin",
+        "sha": "f4af83b43b5086d12eac5ba13d1e3a12d2f27681",
+        "bytes": 31680
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_B_small.gltf",
+        "sha": "6ef51731c4348f0d53bdf4da8eccc8f616324c54",
+        "bytes": 3059
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_B_small.bin",
+        "sha": "824e8abc3002a0e849efa2cb229acb3fd97425f6",
+        "bytes": 22168
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/mountain_A_grass_trees.gltf",
+        "sha": "ecc9e36da6e5fb34e19f99e775cdb7ee6f78e249",
+        "bytes": 3085
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/mountain_A_grass_trees.bin",
+        "sha": "61bbd3925a753be58fd8b0ef11fda35448f3353f",
+        "bytes": 27320
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/rock_single_C.gltf",
+        "sha": "6d9895fdce1ab8ca25a4c379e66bf7b6530c304c",
+        "bytes": 3052
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/rock_single_C.bin",
+        "sha": "5a4a612c23f8965ec846aea8d98360293be50a5d",
+        "bytes": 2192
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/flag_red.gltf",
+        "sha": "c22dd22d70da9ac97cd0893d59f7f0c38052a93a",
+        "bytes": 3020
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/flag_red.bin",
+        "sha": "01d83f3f064b92f46f58fcc5224d3170896b6238",
+        "bytes": 2464
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_grain.gltf",
+        "sha": "999c9d427a8006eddef06e176a7193e94dad984a",
+        "bytes": 3041
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_grain.bin",
+        "sha": "7f221d92cfb5ea49117dec8044b4ed97162af253",
+        "bytes": 13636
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/hexagons_medieval.png",
+        "sha": "14cdc253646e4dba3cb7a267a6f7399b78ba2231",
+        "bytes": 15783
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/fence_wood_straight.gltf",
+        "sha": "a9090265d508aca1215a8e3bcad4b40fb081b2e1",
+        "bytes": 3061
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/fence_wood_straight.bin",
+        "sha": "4274ef781c63d9af533b94004c5d4806438fe19c",
+        "bytes": 15032
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_bridge_A.gltf",
+        "sha": "df1ed184db0f1f8aade09280fd52017ff6fa3d6b",
+        "bytes": 3039
+      },
+      {
+        "name": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_bridge_A.bin",
+        "sha": "e069007b0a5ed7a05924353be9f591fe48032fe7",
+        "bytes": 25576
+      }
+    ],
+    "assets": [
+      {
+        "id": "forest.hut",
+        "label": "蓝顶山屋",
+        "type": "architecture",
+        "length": 3,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_home_A_blue.gltf"
+      },
+      {
+        "id": "forest.lodge",
+        "label": "红瓦农舍",
+        "type": "architecture",
+        "length": 3.4,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_home_B_red.gltf"
+      },
+      {
+        "id": "forest.mill",
+        "label": "蓝帆风车",
+        "type": "architecture",
+        "length": 4.2,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_windmill_blue.gltf"
+      },
+      {
+        "id": "forest.watermill",
+        "label": "河畔水车",
+        "type": "architecture",
+        "length": 3.8,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/red/building_watermill_red.gltf"
+      },
+      {
+        "id": "forest.tower",
+        "label": "望风塔",
+        "type": "architecture",
+        "length": 4,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_tower_A_blue.gltf"
+      },
+      {
+        "id": "forest.castle",
+        "label": "蓝顶城堡",
+        "type": "architecture",
+        "length": 5,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_castle_blue.gltf"
+      },
+      {
+        "id": "forest.market",
+        "label": "林间集市",
+        "type": "architecture",
+        "length": 3.8,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/green/building_market_green.gltf"
+      },
+      {
+        "id": "forest.well",
+        "label": "石井",
+        "type": "architecture",
+        "length": 1.5,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/blue/building_well_blue.gltf"
+      },
+      {
+        "id": "forest.pine",
+        "label": "冷杉",
+        "type": "nature",
+        "length": 2.4,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.gltf"
+      },
+      {
+        "id": "forest.oak",
+        "label": "圆冠树",
+        "type": "nature",
+        "length": 2,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.gltf"
+      },
+      {
+        "id": "forest.pines",
+        "label": "针叶林",
+        "type": "nature",
+        "length": 3.6,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_A_medium.gltf"
+      },
+      {
+        "id": "forest.oaks",
+        "label": "小树林",
+        "type": "nature",
+        "length": 2.9,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_B_small.gltf"
+      },
+      {
+        "id": "forest.hill",
+        "label": "青石山丘",
+        "type": "nature",
+        "length": 5,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/mountain_A_grass_trees.gltf"
+      },
+      {
+        "id": "forest.stone",
+        "label": "岩石",
+        "type": "nature",
+        "length": 1.4,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/rock_single_C.gltf"
+      },
+      {
+        "id": "forest.flag",
+        "label": "红色路旗",
+        "type": "item",
+        "length": 1.65,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/flag_red.gltf"
+      },
+      {
+        "id": "forest.field",
+        "label": "金色麦田",
+        "type": "nature",
+        "length": 2.4,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_grain.gltf"
+      },
+      {
+        "id": "forest.fence",
+        "label": "木栅栏",
+        "type": "item",
+        "length": 1.9,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/fence_wood_straight.gltf"
+      },
+      {
+        "id": "forest.bridge",
+        "label": "木桥",
+        "type": "architecture",
+        "length": 3.5,
+        "file": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/buildings/neutral/building_bridge_A.gltf"
+      }
+    ]
+  },
+  {
+    "key": "space",
+    "repo": "KayKit-Game-Assets/KayKit-Space-Base-Bits-1.0",
+    "commit": "6dfbcac9927d06283752c4defd4882cfe0d29666",
+    "files": [
+      {
+        "name": "LICENSE.txt",
+        "sha": "12e77f5e2a98a4f9b6ac65cdc69d660051f72e0c",
+        "bytes": 826
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_A.gltf",
+        "sha": "aca2bdbe1913d128eb4ebfb3a3e4dca6b20c422e",
+        "bytes": 3064
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_A.bin",
+        "sha": "b477d7109f6ceea617df124cd04766db98ecbe6d",
+        "bytes": 37052
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/spacebits_texture.png",
+        "sha": "284370539ec8a98326a9deacc81079d0222c68a3",
+        "bytes": 25749
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_C.gltf",
+        "sha": "9dba9c9a255806dc0cdad56a8f5e6243c8de7ad7",
+        "bytes": 3028
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_C.bin",
+        "sha": "feaa93883d23c8b160d36be16548f40240b3ce5a",
+        "bytes": 41304
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_garage.gltf",
+        "sha": "ee134e16d4fd6ea4aa482ab29b956b630d73908a",
+        "bytes": 5022
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_garage.bin",
+        "sha": "542739292667aec9465e535392061b0100e9ec1e",
+        "bytes": 49452
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/cargodepot_A.gltf",
+        "sha": "9c36d491b44b02a1554fae2ea152c22c3e677540",
+        "bytes": 3079
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/cargodepot_A.bin",
+        "sha": "73d014b47dd42c828bb23dc6aa5d8610e34e3cba",
+        "bytes": 54216
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/cargo_A.gltf",
+        "sha": "957914c41ccc3ebb580092755cdab2f050569a18",
+        "bytes": 3007
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/cargo_A.bin",
+        "sha": "bfdffc3e233c389b65a5ad6fd2e744b3b47360f1",
+        "bytes": 6912
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/containers_C.gltf",
+        "sha": "d5328a9d1efbf4de309a0903faee8aa0a77a0f4a",
+        "bytes": 3031
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/containers_C.bin",
+        "sha": "a9ae442c4e8e5e27c8a57e87949f3c6d056201ef",
+        "bytes": 14352
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/drill_structure.gltf",
+        "sha": "2616d9bccca39f0c1efe6a3a75c41fc18dea4f65",
+        "bytes": 5127
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/drill_structure.bin",
+        "sha": "8cbd21c3cb057a1aeafe5d3aa222f9203c38568d",
+        "bytes": 68212
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/lander_A.gltf",
+        "sha": "d4a7d3da42e2a5cf4d5a14c3d9dc78ae6f3889d9",
+        "bytes": 3059
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/lander_A.bin",
+        "sha": "084e7d532bcd18fd51ac41e6f9843eb1a2fc9a9d",
+        "bytes": 81264
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/landingpad_small.gltf",
+        "sha": "2c9ee3b00f8ae3b8b2f20be1cb7d980db9ed74bd",
+        "bytes": 3083
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/landingpad_small.bin",
+        "sha": "31904d21c971d15ea91687dc1bf1d949c2b04514",
+        "bytes": 26468
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/lights.gltf",
+        "sha": "381a5aeb9ab1c9cf089d78b9c9f4bf41bd220fc4",
+        "bytes": 3064
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/lights.bin",
+        "sha": "fc044482be292950566939475555e5e13d4d7f41",
+        "bytes": 18264
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/rock_B.gltf",
+        "sha": "da0d1dfb3b2006cc6152ba18607db11e5facad6d",
+        "bytes": 3032
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/rock_B.bin",
+        "sha": "b723e72ae2607156b4bac694e95cf685d4896222",
+        "bytes": 1880
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/rocks_A.gltf",
+        "sha": "f1f89d09bdf08b54983b92da7ce59ee8c5397f96",
+        "bytes": 3038
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/rocks_A.bin",
+        "sha": "d6acedb4a74f007c6482b321f0f1e3c3ba09f231",
+        "bytes": 5200
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/solarpanel.gltf",
+        "sha": "210f352790e595b010473d8794777faf047db423",
+        "bytes": 3066
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/solarpanel.bin",
+        "sha": "3e3730ecba4f218c27e886a45619235c7bd8acbe",
+        "bytes": 6660
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/spacetruck.gltf",
+        "sha": "4c542b0e46558c57e3031f39fae8291e8d93a5d5",
+        "bytes": 10917
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/spacetruck.bin",
+        "sha": "643e118b33c04656f83f64df8cb6302f87c83b1a",
+        "bytes": 49524
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/structure_tall.gltf",
+        "sha": "48341f2101c1bbf4dc5e8ac8f5ca5ca108a2f2b8",
+        "bytes": 3062
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/structure_tall.bin",
+        "sha": "77d6b35611c723f23bea82246dd3be8f4847416e",
+        "bytes": 41524
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/windturbine_low.gltf",
+        "sha": "912748111cbc444b933f0588492397c7ab907603",
+        "bytes": 5160
+      },
+      {
+        "name": "addons/kaykit_space_base_bits/Assets/gltf/windturbine_low.bin",
+        "sha": "74dfc0686ab6cd51b45c30f86143a9e7bb4640f6",
+        "bytes": 44124
+      }
+    ],
+    "assets": [
+      {
+        "id": "space.dome",
+        "label": "月球舱",
+        "type": "architecture",
+        "length": 3.7,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_A.gltf"
+      },
+      {
+        "id": "space.base",
+        "label": "通讯基地",
+        "type": "architecture",
+        "length": 4.2,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_C.gltf"
+      },
+      {
+        "id": "space.garage",
+        "label": "车库",
+        "type": "architecture",
+        "length": 4,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/basemodule_garage.gltf"
+      },
+      {
+        "id": "space.depot",
+        "label": "货运中心",
+        "type": "architecture",
+        "length": 4,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/cargodepot_A.gltf"
+      },
+      {
+        "id": "space.crate",
+        "label": "补给箱",
+        "type": "item",
+        "length": 1.05,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/cargo_A.gltf"
+      },
+      {
+        "id": "space.tank",
+        "label": "储存舱",
+        "type": "item",
+        "length": 2,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/containers_C.gltf"
+      },
+      {
+        "id": "space.rig",
+        "label": "采样站",
+        "type": "architecture",
+        "length": 4.1,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/drill_structure.gltf"
+      },
+      {
+        "id": "space.lander",
+        "label": "着陆器",
+        "type": "vehicle",
+        "length": 3.8,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/lander_A.gltf"
+      },
+      {
+        "id": "space.pad",
+        "label": "着陆坪",
+        "type": "architecture",
+        "length": 3,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/landingpad_small.gltf"
+      },
+      {
+        "id": "space.beacon",
+        "label": "引导灯",
+        "type": "item",
+        "length": 1.5,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/lights.gltf"
+      },
+      {
+        "id": "space.rock",
+        "label": "陨石",
+        "type": "nature",
+        "length": 1.6,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/rock_B.gltf"
+      },
+      {
+        "id": "space.ridge",
+        "label": "陨石群",
+        "type": "nature",
+        "length": 2.7,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/rocks_A.gltf"
+      },
+      {
+        "id": "space.solar",
+        "label": "太阳能板",
+        "type": "item",
+        "length": 2.2,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/solarpanel.gltf"
+      },
+      {
+        "id": "space.truck",
+        "label": "月球车",
+        "type": "vehicle",
+        "length": 2.5,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/spacetruck.gltf"
+      },
+      {
+        "id": "space.tower",
+        "label": "信号塔",
+        "type": "architecture",
+        "length": 4,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/structure_tall.gltf"
+      },
+      {
+        "id": "space.turbine",
+        "label": "风力机",
+        "type": "architecture",
+        "length": 3,
+        "file": "addons/kaykit_space_base_bits/Assets/gltf/windturbine_low.gltf"
+      }
+    ]
+  },
+  {
+    "key": "city",
+    "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+    "commit": "63976910ca04d16f0fc531b9c614244be8128713",
+    "files": [
+      {
+        "name": "LICENSE.txt",
+        "sha": "a311fe646973aa7da11458c3cbfefbb4c671f857",
+        "bytes": 828
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_A_withoutBase.gltf",
+        "sha": "dc14b26f831eab7be10fe18e24e0aa0caccfe3f5",
+        "bytes": 3083
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_A_withoutBase.bin",
+        "sha": "6dda292475d096b2c42a3dd3da0fc9aea063c667",
+        "bytes": 28820
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/citybits_texture.png",
+        "sha": "ffffc8998d30b32bdfa6761f33c87bcdfd0ba07f",
+        "bytes": 19885
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_B_withoutBase.gltf",
+        "sha": "c7081043ff943e9bb6c67a8f54697d402dcb9ac5",
+        "bytes": 3089
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_B_withoutBase.bin",
+        "sha": "dacd24dde33924add6bd1052e3b78beee4fa879a",
+        "bytes": 38844
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_C_withoutBase.gltf",
+        "sha": "b473145dd56e847ca8a9c55f5acc7effd0e083bf",
+        "bytes": 3089
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_C_withoutBase.bin",
+        "sha": "7bc0a52903a0c74ed69c69171a5e595e1ff73d53",
+        "bytes": 43548
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_D_withoutBase.gltf",
+        "sha": "1e53f64a2e902d6ab57f4d55534986e511ff03a0",
+        "bytes": 3090
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_D_withoutBase.bin",
+        "sha": "0f903ea3400c9139b0268e21d57f961be4fd6383",
+        "bytes": 55680
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_E_withoutBase.gltf",
+        "sha": "dea52f810d66920ea579d692b73041a0754e62fd",
+        "bytes": 3090
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_E_withoutBase.bin",
+        "sha": "b13561470f4543916d9e1c859511b0533b868e34",
+        "bytes": 62084
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_F_withoutBase.gltf",
+        "sha": "d2ac77c5535e1748775a969a04b342b1505ed6fa",
+        "bytes": 3090
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_F_withoutBase.bin",
+        "sha": "2a3abfbe4d6db19a0adec79766dfd4043c3e26c4",
+        "bytes": 71192
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_H_withoutBase.gltf",
+        "sha": "f5e7ddbaebdf5df62c1d1a7501f84410eb09f1d0",
+        "bytes": 3089
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/building_H_withoutBase.bin",
+        "sha": "e38fba2069b475539ea9ad9673881b178585583f",
+        "bytes": 86880
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/bench.gltf",
+        "sha": "33a9bcdac5c62f6c8faaa20140d91e671d313d8f",
+        "bytes": 3024
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/bench.bin",
+        "sha": "58206243d5cadf202aca63ba2e667ab13c8dc9aa",
+        "bytes": 2824
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/bush.gltf",
+        "sha": "9de86fe3219a8ac27fe0ddc3e534ed509ebfd753",
+        "bytes": 3022
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/bush.bin",
+        "sha": "911f09225654a17c006857bd8469c6f06e536ba8",
+        "bytes": 3056
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/streetlight.gltf",
+        "sha": "0a35577350736d1c3e30fd68caba0a21c1a4168a",
+        "bytes": 3067
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/streetlight.bin",
+        "sha": "0fa33cc8584b11fbdd8c83484d84a32830fc0e0a",
+        "bytes": 7136
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_taxi.gltf",
+        "sha": "266c1113a22f85ee6851b5dab6a89fc51726f4f8",
+        "bytes": 10924
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_taxi.bin",
+        "sha": "3fdb8ba4a68e3def9fb4f6c6804ed04f325340cf",
+        "bytes": 58704
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_hatchback.gltf",
+        "sha": "0a01d2ab394731ae5d568cb607f8b880d5be4478",
+        "bytes": 10952
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_hatchback.bin",
+        "sha": "bc3fab7c8cf250a7c016765713aaa587ce42dcca",
+        "bytes": 53564
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf",
+        "sha": "8e1439b3357ba9ffa021406533979734137aecc2",
+        "bytes": 10928
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.bin",
+        "sha": "ba412b85495e0a56947635821056eb8c273cf3da",
+        "bytes": 55332
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/trafficlight_A.gltf",
+        "sha": "e0c75d0582f31d13f6c62df545478f3c64c3df02",
+        "bytes": 3079
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/trafficlight_A.bin",
+        "sha": "8b61e1c4058797f528c9c59f4b00bb46f8382c85",
+        "bytes": 30664
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/firehydrant.gltf",
+        "sha": "fabafe7abc5d096b70b308a6452054fcc0f8ad5d",
+        "bytes": 3067
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/firehydrant.bin",
+        "sha": "225042935b68b3961e03cd4cf051de53a5ddcdd4",
+        "bytes": 8056
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/watertower.gltf",
+        "sha": "67ba59b73f0975a0ef823970da67f1b69d4cfdb9",
+        "bytes": 3065
+      },
+      {
+        "name": "addons/kaykit_city_builder_bits/Assets/gltf/watertower.bin",
+        "sha": "92358a1edf3dc7903e1a8658af06d1b893c8cea2",
+        "bytes": 8268
+      }
+    ],
+    "assets": [
+      {
+        "id": "city.arcade",
+        "label": "蓝窗街楼",
+        "type": "architecture",
+        "length": 4.8,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_A_withoutBase.gltf"
+      },
+      {
+        "id": "city.block",
+        "label": "商务楼",
+        "type": "architecture",
+        "length": 5.3,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_B_withoutBase.gltf"
+      },
+      {
+        "id": "city.hotel",
+        "label": "度假酒店",
+        "type": "architecture",
+        "length": 5,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_C_withoutBase.gltf"
+      },
+      {
+        "id": "city.loft",
+        "label": "转角公寓",
+        "type": "architecture",
+        "length": 4.2,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_D_withoutBase.gltf"
+      },
+      {
+        "id": "city.shop",
+        "label": "街区商店",
+        "type": "architecture",
+        "length": 3.4,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_E_withoutBase.gltf"
+      },
+      {
+        "id": "city.office",
+        "label": "写字楼",
+        "type": "architecture",
+        "length": 5.6,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_F_withoutBase.gltf"
+      },
+      {
+        "id": "city.cafe",
+        "label": "街角餐厅",
+        "type": "architecture",
+        "length": 3.8,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/building_H_withoutBase.gltf"
+      },
+      {
+        "id": "city.bench",
+        "label": "长椅",
+        "type": "item",
+        "length": 1.8,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/bench.gltf"
+      },
+      {
+        "id": "city.hedge",
+        "label": "绿篱",
+        "type": "nature",
+        "length": 1.6,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/bush.gltf"
+      },
+      {
+        "id": "city.lamp",
+        "label": "路灯",
+        "type": "item",
+        "length": 2.7,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/streetlight.gltf"
+      },
+      {
+        "id": "city.taxi",
+        "label": "出租车",
+        "type": "vehicle",
+        "length": 2.6,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_taxi.gltf"
+      },
+      {
+        "id": "city.hatch",
+        "label": "旅行车",
+        "type": "vehicle",
+        "length": 2.4,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_hatchback.gltf"
+      },
+      {
+        "id": "city.sedan",
+        "label": "小轿车",
+        "type": "vehicle",
+        "length": 2.65,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf"
+      },
+      {
+        "id": "city.signal",
+        "label": "交通灯",
+        "type": "item",
+        "length": 2.6,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/trafficlight_A.gltf"
+      },
+      {
+        "id": "city.hydrant",
+        "label": "消火栓",
+        "type": "item",
+        "length": 0.8,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/firehydrant.gltf"
+      },
+      {
+        "id": "city.water",
+        "label": "水塔",
+        "type": "architecture",
+        "length": 3.6,
+        "file": "addons/kaykit_city_builder_bits/Assets/gltf/watertower.gltf"
+      }
+    ]
+  },
+  {
+    "key": "ruins",
+    "repo": "KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "commit": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+    "files": [
+      {
+        "name": "LICENSE.txt",
+        "sha": "686cf4ee3931b75d4ecfac6308f9d3287553748c",
+        "bytes": 829
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_red.gltf.glb",
+        "sha": "aa438c0140ed09f613e3334264d0df58e83f0575",
+        "bytes": 24216
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_patternA_blue.gltf.glb",
+        "sha": "099f1bb033b21d8b7f04a4fab170b632e549cd20",
+        "bytes": 25164
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/barrel_large.gltf.glb",
+        "sha": "7a88d9bcca79d21b2033a1681b71577fe06e8717",
+        "bytes": 44292
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/barrel_small_stack.gltf.glb",
+        "sha": "8e34afa28ef8a9a3b8124e1c8bf961b61eb093e9",
+        "bytes": 98092
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/bottle_A_green.gltf.glb",
+        "sha": "7c65aca05a0e82a64c70c62b51c7053b209ad9f3",
+        "bytes": 26460
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/box_stacked.gltf.glb",
+        "sha": "e12a56efed1ea39a661acdad207eb5b038908d3a",
+        "bytes": 146968
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/candle_triple.gltf.glb",
+        "sha": "c8c7e63300d6b689607be6f13d828348f0ecc2e6",
+        "bytes": 28240
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/coin_stack_large.gltf.glb",
+        "sha": "a806b1238fbd21299a8f2a1a06eab6486dbcaad2",
+        "bytes": 101076
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/column.gltf.glb",
+        "sha": "a4b5779f50f006cb49524742d489b49ae2249c66",
+        "bytes": 20260
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/crates_stacked.gltf.glb",
+        "sha": "7f273be5ebd143b58135ecc1d061d22a633cad92",
+        "bytes": 103704
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_arched.gltf.glb",
+        "sha": "d049ace889b606edb5d638b9996aeb580f095387",
+        "bytes": 69124
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_archedwindow_gated.gltf.glb",
+        "sha": "5ebea6d493f274297edc16b571e6acc738f28442",
+        "bytes": 64752
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/table_medium.gltf.glb",
+        "sha": "eee20e6273e9fd1ecb4111bd74b5b298fc8bb12d",
+        "bytes": 33832
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/torch_lit.gltf.glb",
+        "sha": "7976a030114d40da7e46ca719f35d973d9d9f55c",
+        "bytes": 31244
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_corner.gltf.glb",
+        "sha": "e594aa8ebfedf0bb92ebc5d1603cd4a18ef3f637",
+        "bytes": 49212
+      },
+      {
+        "name": "addons/kaykit_dungeon_remastered/Assets/gltf/chest_gold.glb",
+        "sha": "8dd05d691d4954009c94b9bb052e56db5c4f3432",
+        "bytes": 140140
+      }
+    ],
+    "assets": [
+      {
+        "id": "ruins.red",
+        "label": "红旗帜",
+        "type": "item",
+        "length": 2.9,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_red.gltf.glb"
+      },
+      {
+        "id": "ruins.blue",
+        "label": "蓝纹旗",
+        "type": "item",
+        "length": 2.9,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_patternA_blue.gltf.glb"
+      },
+      {
+        "id": "ruins.barrel",
+        "label": "木桶",
+        "type": "item",
+        "length": 1.1,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/barrel_large.gltf.glb"
+      },
+      {
+        "id": "ruins.barrels",
+        "label": "堆叠木桶",
+        "type": "item",
+        "length": 1.5,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/barrel_small_stack.gltf.glb"
+      },
+      {
+        "id": "ruins.bottle",
+        "label": "翡翠药瓶",
+        "type": "item",
+        "length": 0.68,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/bottle_A_green.gltf.glb"
+      },
+      {
+        "id": "ruins.cases",
+        "label": "木箱堆",
+        "type": "item",
+        "length": 1.6,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/box_stacked.gltf.glb"
+      },
+      {
+        "id": "ruins.light",
+        "label": "三盏烛火",
+        "type": "item",
+        "length": 0.9,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/candle_triple.gltf.glb"
+      },
+      {
+        "id": "ruins.chest",
+        "label": "黄金宝箱",
+        "type": "item",
+        "length": 1.5,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/chest_gold.glb"
+      },
+      {
+        "id": "ruins.coins",
+        "label": "金币堆",
+        "type": "item",
+        "length": 1,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/coin_stack_large.gltf.glb"
+      },
+      {
+        "id": "ruins.column",
+        "label": "石柱",
+        "type": "architecture",
+        "length": 3.4,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/column.gltf.glb"
+      },
+      {
+        "id": "ruins.crates",
+        "label": "货箱组",
+        "type": "item",
+        "length": 1.75,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/crates_stacked.gltf.glb"
+      },
+      {
+        "id": "ruins.arch",
+        "label": "石拱门",
+        "type": "architecture",
+        "length": 3.8,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_arched.gltf.glb"
+      },
+      {
+        "id": "ruins.window",
+        "label": "铁窗石墙",
+        "type": "architecture",
+        "length": 3.2,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_archedwindow_gated.gltf.glb"
+      },
+      {
+        "id": "ruins.table",
+        "label": "长木桌",
+        "type": "item",
+        "length": 2.3,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/table_medium.gltf.glb"
+      },
+      {
+        "id": "ruins.torch",
+        "label": "壁挂火炬",
+        "type": "item",
+        "length": 1.3,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/torch_lit.gltf.glb"
+      },
+      {
+        "id": "ruins.corner",
+        "label": "石墙转角",
+        "type": "architecture",
+        "length": 3.1,
+        "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_corner.gltf.glb"
+      }
+    ]
+  }
+]

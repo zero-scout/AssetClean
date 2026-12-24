@@ -1,0 +1,520 @@
+@layer feature {
+  .gs .gk-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .gs .gk-shortcuts button {
+    background: var(--g-control);
+    color: var(--g-fg);
+    border: 1px solid var(--g-divider);
+    border-radius: 9px;
+    min-height: 42px;
+    font-weight: 600;
+  }
+  .gs .gk-shortcuts button:first-child {
+    color: var(--g-on-accent);
+    background: var(--g-accent);
+    border-color: var(--g-accent);
+  }
+  .gs .gk-shortcuts button:first-child:hover {
+    background: var(--g-accent-hover);
+  }
+  .gs .gk-shortcuts button + button:hover {
+    border-color: var(--g-muted);
+  }
+  .gs .gk-shortcuts + .gs-start {
+    margin-top: 8px;
+    color: var(--g-body);
+    background: transparent;
+    border-color: transparent;
+  }
+  .gs .gk-shortcuts + .gs-start:hover {
+    background: var(--g-hover);
+  }
+  .gs .gs-modal:has(.gs-kits) {
+    width: min(884px, 95vw);
+    scrollbar-color: var(--g-scroll-thumb) var(--g-panel);
+  }
+  .gs .gs-modal:has(.gs-kits) > div {
+    gap: 15px;
+    padding: 20px 24px 23px;
+  }
+  .gs-kits {
+    position: relative;
+  }
+  .gk-tab,
+  .gk-worlds,
+  .gk-actions,
+  .gk-brief > div,
+  .gk-seed,
+  .gk-catalog-head,
+  .gk-search,
+  .gk-anchor,
+  .gk-credit,
+  .gk-fields,
+  .gk-desc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gk-tab {
+    position: absolute;
+    right: 40px;
+    bottom: calc(100% + 14px);
+    gap: 4px;
+    background: var(--g-sunk);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .gs .gk-tab button {
+    padding: 0 14px;
+    height: 32px;
+    color: var(--g-body);
+  }
+  .gs .gk-tab button[aria-pressed="true"] {
+    background: var(--g-control);
+    color: var(--g-accent);
+  }
+  .gk-content {
+    display: grid;
+    gap: 16px;
+  }
+  .gk-brief {
+    display: grid;
+    gap: 6px;
+  }
+  .gk-brief label {
+    font-weight: 600;
+  }
+  .gk-brief > div,
+  .gk-search {
+    padding: 4px 6px 4px 13px;
+    background: var(--g-sunk);
+    border: 1px solid var(--g-prompt-stroke);
+    border-radius: 10px;
+    color: var(--g-muted);
+  }
+  .gk-brief > div:focus-within,
+  .gk-search:focus-within {
+    border-color: var(--g-focus);
+  }
+  .gs .gk-brief svg {
+    color: var(--g-accent);
+  }
+  .gs .gk-brief button {
+    color: var(--g-accent);
+    background: var(--g-selected);
+    padding: 0 13px;
+  }
+  .gs .gs-kits :is(input, select) {
+    color: var(--g-fg);
+    border: 1px solid var(--g-divider);
+    border-radius: 8px;
+    font: inherit;
+    width: 100%;
+    height: 38px;
+    margin: 0;
+    padding: 0 10px;
+    box-shadow: none;
+    background: var(--g-sunk);
+  }
+  .gs .gs-kits :is(input, select):focus-visible {
+    outline: 2px solid var(--g-focus);
+    outline-offset: 1px;
+  }
+  .gs .gs-kits :is(input, select):disabled {
+    color: var(--g-muted);
+    opacity: 0.58;
+  }
+  .gs .gs-kits :is(.gk-brief, .gk-search) input {
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 0 2px;
+    flex: 1;
+    height: 34px;
+  }
+  .gs .gs-kits input::placeholder {
+    color: var(--g-muted);
+  }
+  .gk-presets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gs .gk-presets button,
+  .gs .gk-grid button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    background: var(--g-control);
+    border: 1px solid var(--g-divider);
+    border-radius: 11px;
+  }
+  .gs .gk-presets button:is(:hover, [aria-pressed="true"]),
+  .gs .gk-grid button:is(:hover, [aria-pressed="true"]) {
+    background: var(--g-selected);
+    border-color: var(--g-accent);
+    color: var(--g-accent);
+  }
+  .gs .gk-presets button[aria-pressed="true"] {
+    box-shadow: 0 0 0 1px var(--g-accent);
+  }
+  .gk-presets img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8/5;
+    object-fit: cover;
+  }
+  .gk-presets button > span {
+    padding: 9px 12px 11px;
+    width: 100%;
+    text-align: left;
+  }
+  .gs .gk-presets b {
+    font-size: 14px;
+  }
+  .gk-presets small,
+  .gk-desc small,
+  .gk-desc code {
+    display: block;
+    margin-top: 2px;
+  }
+  .gk-presets i {
+    background: var(--g-accent);
+    color: var(--g-on-accent);
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    right: 9px;
+    top: 9px;
+    border-radius: 50%;
+  }
+  .gk-presets i svg {
+    stroke-width: 3;
+    width: 15px;
+  }
+  .gs .gk-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  .gs .gk-options label,
+  .gk-fields label {
+    flex: 1;
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--g-body);
+  }
+  .gk-seed {
+    gap: 4px;
+  }
+  .gs .gk-seed button {
+    border: 1px solid var(--g-divider);
+    background: var(--g-control);
+    height: 38px;
+    width: 38px;
+  }
+  .gs .gk-options .gk-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    cursor: pointer;
+  }
+  .gs .gk-options .gk-check input {
+    height: 16px;
+    width: 16px;
+    accent-color: var(--g-accent);
+  }
+  .gk-actions {
+    border-top: 1px solid var(--g-line);
+    padding-top: 15px;
+    justify-content: space-between;
+  }
+  .gs .gs-kits button.primary {
+    height: 42px;
+    font-size: 14px;
+    padding-inline: 18px;
+    border-radius: 9px;
+  }
+  .gs .gs-kits [role="alert"] {
+    font-size: 13px;
+    color: var(--g-error);
+  }
+  .gk-catalog-head {
+    gap: 14px;
+  }
+  .gk-search {
+    flex: 1;
+    padding-right: 12px;
+  }
+  .gk-worlds {
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .gs .gk-worlds button {
+    color: var(--g-body);
+    padding: 0 10px;
+  }
+  .gs .gk-worlds [aria-pressed="true"] {
+    color: var(--g-accent);
+    background: var(--g-selected);
+  }
+  .gk-catalog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 244px;
+    gap: 16px;
+  }
+  .gk-grid {
+    display: grid;
+    align-content: start;
+    grid-auto-rows: 142px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-scroll-thumb) transparent;
+    overscroll-behavior: contain;
+    height: clamp(350px, 55dvh, 570px);
+    padding: 3px 8px 3px 3px;
+  }
+  .gs .gk-grid button {
+    padding: 6px 5px 10px;
+    gap: 3px;
+  }
+  .gs .gk-grid .gk-thumb {
+    flex: none;
+    width: min(100%, 103px);
+  }
+  .gk-thumb {
+    display: block;
+    aspect-ratio: 1;
+    background-image: url("/game-lab/kay/models.webp");
+    background-size: 900% 800%;
+    background-repeat: no-repeat;
+  }
+  .gk-inspect {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-left: 16px;
+    border-left: 1px solid var(--g-line);
+  }
+  .gk-desc {
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--g-line);
+  }
+  .gk-desc .gk-thumb {
+    width: 43%;
+    flex-shrink: 0;
+  }
+  .gk-desc b {
+    font-size: 15px;
+  }
+  .gk-desc code {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--g-accent);
+    overflow-wrap: anywhere;
+  }
+  .gk-anchor,
+  .gk-credit {
+    font-size: 12px;
+    color: var(--g-muted);
+  }
+  .gk-anchor span,
+  .gk-swap span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .gk-credit a {
+    margin-left: auto;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .gk-actions small {
+    font-size: 13px;
+  }
+  .gs .gk-inspect button.gk-swap {
+    border: 1px solid var(--g-divider);
+    height: 38px;
+  }
+  .gk-nothing {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: 275px;
+  }
+  .gs .gk-nothing button {
+    color: var(--g-accent);
+  }
+  @media (max-width: 980px) {
+    .gk-tools-text {
+      display: none;
+    }
+    .gk-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 740px) {
+    .gs .gs-modal:has(.gs-kits) > div {
+      gap: 10px;
+      padding: 12px;
+    }
+    .gk-content {
+      gap: 13px;
+    }
+    .gk-catalog-head {
+      display: grid;
+      gap: 7px;
+    }
+    .gk-worlds {
+      gap: 2px;
+    }
+    .gs .gk-worlds button {
+      font-size: 12px;
+      padding: 0 7px;
+    }
+    .gk-tab {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 12px;
+    }
+    .gk-presets,
+    .gs .gk-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .gk-presets button > span {
+      padding: 6px 8px;
+    }
+    .gk-presets img {
+      aspect-ratio: 2/1;
+    }
+    .gk-presets small {
+      font-size: 12px;
+      letter-spacing: -0.2px;
+    }
+    .gk-actions {
+      align-items: stretch;
+      flex-direction: column;
+      position: sticky;
+      bottom: 0;
+      padding: 9px 0;
+      background: var(--g-panel);
+    }
+    .gs .gs-modal:has(.gs-kits) {
+      scroll-padding-block-end: 106px;
+    }
+    .gs .gk-actions small {
+      font-size: 12px;
+    }
+    .gs .gk-brief button {
+      padding: 0 8px;
+    }
+    .gk-brief button svg {
+      display: none;
+    }
+    .gk-brief input {
+      font-size: 13px;
+    }
+    .gk-catalog {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gk-grid {
+      grid-auto-rows: 110px;
+      height: clamp(172px, 31dvh, 314px);
+      padding-right: 4px;
+      gap: 6px;
+    }
+    .gs .gk-grid button {
+      padding: 2px 3px 5px;
+      font-size: 12px;
+    }
+    .gs .gk-grid .gk-thumb {
+      width: min(100%, 80px);
+    }
+    .gk-inspect {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 10px 0 0;
+      border: 0;
+      border-top: 1px solid var(--g-line);
+    }
+    .gk-desc {
+      padding: 0;
+      border: 0;
+    }
+    .gk-desc .gk-thumb {
+      width: 40px;
+    }
+    .gk-desc small {
+      display: none;
+    }
+    .gk-desc code {
+      font-size: 12px;
+    }
+    .gk-desc b {
+      font-size: 13px;
+    }
+    .gk-fields {
+      gap: 6px;
+    }
+    .gs .gk-fields :is(select, input) {
+      padding-inline: 6px;
+    }
+    .gk-anchor {
+      grid-column: span 2;
+    }
+    .gk-inspect > *:nth-child(n + 4) {
+      grid-column: span 2;
+    }
+    .gk-credit {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+  }
+  @media (max-width: 455px) {
+    .gs .gs-scene button[aria-label="素材库"] {
+      display: none;
+    }
+    .gs .gk-worlds button {
+      padding-inline: 5px;
+    }
+  }
+  @media (max-width: 365px) {
+    .gs .gs-scene button,
+    .gs .gs-tools button {
+      padding-inline: 5px;
+    }
+    .gs .gk-tab button {
+      padding-inline: 7px;
+    }
+    .gs .gk-inspect .gk-desc .gk-thumb {
+      display: none;
+    }
+    .gk-presets small {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,335 @@
+@layer feature {
+.lr-inline-code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-family: var(--mono);
+  font-size: inherit;
+  font-weight: 600;
+}
+/* LessonVideoCard: 极简无外框实操微视频流（0 盒套盒，画面直接落于文档流） */
+.lr-video-card {
+  display: grid;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+.lr-video-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.lr-video-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.lr-video-dur {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.lr-video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--code-bg);
+  cursor: pointer;
+  overflow: hidden;
+}
+.lr-video-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.lr-video-poster.is-dim {
+  opacity: 0.35;
+}
+.lr-video-facade:hover .lr-video-poster {
+  transform: scale(1.015);
+}
+.lr-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--code-bg) 24%, transparent) 0%, color-mix(in srgb, var(--code-bg) 8%, transparent) 55%, color-mix(in srgb, var(--code-bg) 34%, transparent) 100%);
+  transition: background 0.2s ease;
+}
+.lr-video-facade:hover .lr-video-scrim {
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--code-bg) 32%, transparent) 0%, color-mix(in srgb, var(--code-bg) 14%, transparent) 55%, color-mix(in srgb, var(--code-bg) 42%, transparent) 100%);
+}
+.lr-video-play-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.lr-video-facade:hover .lr-video-play-pill {
+  transform: translate(-50%, -50%) scale(1.04);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.lr-video-play-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-accent);
+}
+.lr-video-badge-corner {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--code-bg) 76%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lr-video-el {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: var(--code-bg);
+}
+.lr-video-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.lr-video-fallback-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.lr-video-foot {
+  display: grid;
+  gap: 10px;
+  padding: 2px 0 0;
+  border: 0;
+  background: transparent;
+}
+.lr-video-caption {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.lr-video-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.lr-video-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.lr-video-chapter:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.lr-video-chapter code {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.lr-video-chapter.on {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--on-accent);
+}
+.lr-video-chapter.on code {
+  color: inherit;
+}
+
+/* 步骤截图与灯箱大图预览 */
+.lr-shot-figure {
+  display: grid;
+  gap: 7px;
+  margin: 6px 0 2px;
+}
+.lr-shot-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+  transition: box-shadow 0.16s, transform 0.16s;
+}
+.lr-shot-btn:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.lr-shot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lr-shot-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--code-bg) 74%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  opacity: 0.88;
+  transition: opacity 0.16s, transform 0.16s;
+}
+.lr-shot-btn:hover .lr-shot-zoom {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.lr-shot-caption {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.lr-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--scrim-strong);
+  backdrop-filter: blur(8px);
+}
+.lr-lightbox-card {
+  display: grid;
+  max-width: min(1160px, 94vw);
+  max-height: 92vh;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.lr-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.lr-lightbox-close {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.lr-lightbox-close:hover {
+  background: var(--hover);
+}
+.lr-lightbox-body {
+  padding: 12px;
+  background: var(--bg-2);
+  overflow: auto;
+}
+.lr-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 76px);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+@media (max-width: 640px) {
+  .lr-video-el:not(:fullscreen)::cue { font-size: 13px; }
+  .lr-video-play-pill { height: 40px; padding: 0 15px 0 6px; font-size: var(--text-sm); }
+  .lr-video-play-dot { width: 28px; height: 28px; }
+}
+.lr-article :is(p, li) { max-width: var(--measure-prose); font-size: var(--text-base); line-height: var(--leading-body); }
+}

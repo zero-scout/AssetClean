@@ -1,0 +1,151 @@
+/* 编辑器右侧“AI”标签里的对话助手与画布智能体（按需加载，晚于 styles.css 和 shell.css）。类名都以 aig- 开头。 */
+@layer feature {
+.ai-tab.aig-chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.aig-chat .ai-tab-head { display: flex; flex: none; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.aig-chat .ai-title { min-width: 0; gap: 6px; white-space: nowrap; }
+.aig-chat-head-actions { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+.aig-mode-pill { display: inline-flex; align-items: center; max-width: 88px; height: 22px; padding: 0 7px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--text-2); background: var(--bg-2); font-size: var(--text-xs); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.aig-mode-pill.is-byok { border-color: var(--accent-line); color: var(--accent-strong); background: var(--accent-soft); }
+.aig-mode-pill.is-cloud { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.aig-mode-pill.is-bridge { max-width: 96px; border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.aig-bridge-btn { width: 26px; height: 26px; }
+.aig-bridge-btn.on { color: var(--accent-strong); background: var(--accent-soft); }
+.aig-bridge-btn.is-connected { color: var(--ok); background: var(--ok-soft); }
+.aig-head-btn { height: 26px; padding: 0 8px; font-size: var(--text-xs); }
+.aig-clear-btn { width: 26px; height: 26px; }
+.aig-chat-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--text-sm); }
+.aig-chat-body { display: grid; align-content: start; gap: 14px; padding: 12px 12px 16px; overscroll-behavior: contain; }
+.aig-chat .ai-local-box { margin-bottom: 0; gap: 8px; }
+.aig-chat-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.aig-msg { display: flex; min-width: 0; }
+.aig-msg.user { justify-content: flex-end; }
+.aig-msg.assistant { justify-content: flex-start; }
+.aig-skin-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+.aig-skin-links a { text-decoration: none; }
+.aig-skin-links [role="alert"] { color: var(--err-text); margin: 0; }
+.aig-bubble { position: relative; min-width: 0; max-width: 100%; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text); font-size: var(--text-base); line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.aig-msg.user .aig-bubble { max-width: 88%; border-color: transparent; background: var(--active); }
+.aig-msg.assistant .aig-bubble { width: 100%; border: 0; background: transparent; padding: 2px 4px; white-space: normal; }
+.aig-action-badge { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; padding-block: 2px; color: var(--ok); font-size: var(--text-xs); font-weight: 600; line-height: 1.45; }
+.aig-action-badge .icon { flex: none; margin-top: 2px; }
+.aig-msg-copy { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 0; border: 0; color: var(--text-3); background: transparent; font-size: var(--text-sm); }
+.aig-msg-copy:hover { color: var(--text); }
+.aig-thinking { display: grid; gap: 8px; justify-items: start; }
+.aig-thinking-row { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-size: var(--text-base); }
+.aig-chat-bar { position: relative; display: block; width: 100%; height: 6px; overflow: hidden; border-radius: var(--r-pill); background: var(--active); }
+.aig-chat-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: var(--r-pill); background: var(--text-2); animation: aig-chat-slide 1.4s ease-in-out infinite; }
+@keyframes aig-chat-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.aig-chat-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--text-sm); line-height: 1.6; }
+.aig-chat-note.err { color: var(--err-text); }
+.aig-chat-note.info { color: var(--text-2); }
+.aig-chat-note .icon { flex: none; margin-top: 4px; }
+.aig-chat-foot { display: grid; flex: none; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); background: var(--bg-2); }
+.aig-chat-foot .ai-input { margin: 0; background: var(--card); }
+.aig-chat-ctx-bar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.aig-chat-ctx-label { flex: 1; min-width: 0; overflow: hidden; color: var(--text-2); font-size: var(--text-xs); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.aig-chat-ctx-meta { flex: none; color: var(--text-3); font-size: var(--text-xs); }
+.aig-chat-ctx-bar .switch { flex: none; }
+.aig-chat-count { font-variant-numeric: tabular-nums; }
+.aig-chat-out { margin: 0; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-md); color: var(--text-2); background: var(--bg-3); font-size: var(--text-sm); line-height: 1.6; text-align: center; }
+.aig-chat-out a { color: var(--accent-strong); font-weight: 600; }
+.aig-chat-legal { margin: 0; color: var(--text-3); font-size: var(--text-sm); line-height: 1.5; }
+.aig-chat-legal.is-cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.aig-chat-legal button { display: inline; margin: 0 2px; padding: 0; border: 0; color: var(--accent-strong); background: transparent; font-size: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* VberAI 风格游戏 UI 灵感卡 2×2 网格 */
+.aig-gen-section { display: grid; gap: 8px; }
+.aig-gen-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.aig-gen-head strong { color: var(--text); font-size: var(--text-sm); font-weight: 700; }
+.aig-gen-head span { color: var(--text-3); font-size: var(--text-xs); }
+.aig-gen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.aig-gen-card { display: grid; align-content: space-between; gap: 5px; padding: 8px 9px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text); background: var(--card); text-align: left; cursor: pointer; transition: border-color 0.14s, background 0.14s; }
+.aig-gen-card:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.aig-gen-card strong { color: var(--text); font-size: var(--text-xs); font-weight: 700; line-height: 1.35; }
+.aig-gen-card small { color: var(--text-3); font-size: var(--text-xs); line-height: 1.35; }
+.aig-gen-card em { color: var(--accent-strong); font-family: var(--mono); font-size: var(--text-xs); font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* AI 设置（BYOK 自定义 API Key）弹窗 */
+.aig-byok-form { display: grid; gap: 12px; }
+.aig-byok-row { display: grid; gap: 5px; }
+.aig-byok-row label { color: var(--text-2); font-size: var(--text-sm); font-weight: 600; }
+.aig-byok-row small { color: var(--text-3); font-size: var(--text-xs); line-height: 1.45; }
+.aig-byok-form .switch { flex: none; }
+.aig-byok-form :is(.fld, .aig-byok-row, select) { min-width: 0; }
+.aig-byok-form .link-btn { justify-self: start; }
+.aig-byok-test { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); font-size: var(--text-sm); line-height: 1.45; }
+.aig-byok-test.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.aig-byok-test.err { border-color: var(--err-text); color: var(--err-text); }
+.aig-byok-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.aig-byok-foot .sb-spacer { flex: 1; }
+@media (max-width: 400px) {
+  .aig-byok-foot { gap: 4px; }
+  .aig-byok-foot .ui-button { padding-inline: 6px; }
+}
+
+/* 未连接大模型时的底部引导解锁卡片 */
+.aig-unlock-card { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); }
+.aig-unlock-head { display: flex; align-items: flex-start; gap: 10px; }
+.aig-unlock-ic { width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--accent-line); border-radius: var(--r-md); color: var(--accent-strong); background: var(--accent-soft); }
+.aig-unlock-copy { display: grid; gap: 2px; min-width: 0; }
+.aig-unlock-copy strong { color: var(--text); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; }
+.aig-unlock-copy span { color: var(--text-3); font-size: var(--text-xs); line-height: 1.45; }
+.aig-unlock-bridge-btn { width: 100%; justify-content: center; }
+.aig-unlock-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.aig-unlock-actions .btn { width: 100%; justify-content: center; }
+.aig-unlock-actions > button:only-child { grid-column: 1 / -1; }
+
+/* 外部 Agent 免 Key 桥接配对弹窗 */
+.aig-bridge-dialog { display: grid; gap: 12px; }
+.aig-bridge-status { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.aig-bridge-status.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.aig-bridge-dot { width: 8px; height: 8px; flex-shrink: 0; margin-top: 5px; border-radius: var(--r-pill); background: var(--accent-strong); }
+.aig-bridge-status.is-ok .aig-bridge-dot { background: var(--ok); }
+.aig-bridge-status-copy { display: grid; gap: 3px; min-width: 0; }
+.aig-bridge-status-copy strong { color: var(--text); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; }
+.aig-bridge-status-copy span { color: var(--text-3); font-size: var(--text-xs); line-height: 1.45; }
+.aig-bridge-tabs { justify-self: start; flex-wrap: wrap; }
+.aig-bridge-code { margin: 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); background: var(--bg-3); font-family: var(--mono); font-size: var(--text-xs); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.aig-bridge-copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.aig-bridge-copy-row span { color: var(--text-3); font-size: var(--text-xs); }
+
+/* 回复正文（ChatMarkdown） */
+.aig-md > * { margin: 0; }
+.aig-md > * + * { margin-top: 8px; }
+.aig-md p { white-space: pre-wrap; }
+.aig-md ul, .aig-md ol { padding-left: 20px; }
+.aig-md li + li { margin-top: 2px; }
+.aig-md li { white-space: pre-wrap; }
+.aig-md code { padding: 1px 5px; border-radius: var(--r-sm); background: var(--active); font-family: var(--mono); font-size: var(--text-sm); }
+.aig-md strong { font-weight: 600; }
+.aig-code { position: relative; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-3); }
+.aig-code pre { margin: 0; padding: 28px 10px 8px; overflow-x: auto; }
+.aig-code pre code { padding: 0; background: transparent; font-size: var(--text-sm); line-height: 1.55; white-space: pre; }
+.aig-code-copy { position: absolute; top: 4px; right: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border: 0; border-radius: var(--r-sm); color: var(--text-3); background: transparent; font-size: var(--text-sm); }
+.aig-code-copy:hover { color: var(--text); background: var(--hover); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aig-chat-bar i { animation-duration: 3s; }
+}
+
+.aig-art-bar, .aig-art-modes, .aig-art-source { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.aig-art-bar { justify-content: space-between; font-size: var(--text-xs); }
+.aig-art { display: grid; gap: 14px; min-width: 0; }
+.aig-art p, .aig-art figure { margin: 0; overflow-wrap: anywhere; }
+.aig-art-modes [aria-pressed="true"] { color: var(--accent-strong); background: var(--active); border-color: var(--accent); }
+.aig-art label { display: grid; gap: 6px; font-weight: 600; }
+.aig-art textarea { width: 100%; min-width: 0; resize: vertical; font-weight: 400; }
+.aig-art-source strong { min-width: 0; overflow-wrap: anywhere; }
+.aig-art-modes .ui-button { flex: 1 0 auto; }
+@media (max-width: 480px) {
+  .aig-art-modes { gap: 2px; }
+  .aig-art-modes .ui-button { padding-inline: 3px; font-size: var(--text-sm); min-height: 36px; }
+}
+.aig-art-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-size: var(--text-sm); text-align: center; }
+.aig-art img { display: block; width: 100%; object-fit: contain; background: var(--bg-2); border-radius: 8px; }
+.aig-art-source img { width: 64px; height: 64px; }
+.aig-art-preview img { max-height: 42vh; }
+.aig-art-grid img { aspect-ratio: 1; margin-bottom: 4px; }
+.aig-art [role="alert"] { color: var(--err-text); }
+.aig-chat .ai-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.aig-chat .ai-input textarea:focus-visible { outline: none; box-shadow: none; }
+}

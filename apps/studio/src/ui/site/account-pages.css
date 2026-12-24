@@ -1,0 +1,15 @@
+@layer feature {
+.site-main.page-account { display: grid; place-items: start center; min-height: calc(100vh - 52px - 220px); padding-top: clamp(32px, 9vh, 96px); }
+.acct-card { display: grid; justify-items: center; gap: 12px; width: min(440px, 100%); padding: 36px 32px 32px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow-md); text-align: center; }
+.acct-card h1 { margin: 4px 0 0; font-family: var(--display); font-size: 24px; font-weight: 700; }
+.acct-card p { margin: 0; color: var(--text-2); font-size: var(--text-base); line-height: 1.7; }
+.acct-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; color: var(--text-2); background: var(--bg-2); }
+.acct-mark.ok { color: var(--ok); }
+.acct-mark.err { color: var(--err); background: var(--err-soft); }
+.acct-actions { display: grid; justify-items: center; gap: 8px; width: 100%; }
+.acct-form { display: grid; gap: 12px; width: 100%; margin-top: 8px; text-align: left; }
+.acct-form .form-field { margin-bottom: 0; }
+.acct-problem { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border: 1px solid var(--err-line); border-radius: 12px; color: var(--err-text); background: var(--err-soft); font-size: var(--text-sm); line-height: 1.6; }
+.acct-problem .icon { flex: none; margin-top: 2px; }
+.acct-sub { width: 100%; margin: 0; color: var(--text-3); font-size: var(--text-sm); line-height: var(--leading-body); }
+}

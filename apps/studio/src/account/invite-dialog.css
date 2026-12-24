@@ -1,0 +1,22 @@
+@layer feature {
+/* 邀请好友得点数 */
+.invite-card { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px dashed var(--line-2); border-radius: var(--r-md); background: var(--bg-2); color: var(--text-2); }
+.invite-card strong { display: block; color: var(--text); font-size: var(--text-base); margin-bottom: 2px; }
+.invite-card span { font-size: var(--text-sm); }
+.invite-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.referral-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.invite-label { display: block; color: var(--text-3); font-size: var(--text-sm); margin-bottom: 2px; }
+.referral-code { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; user-select: all; color: var(--accent-strong); }
+.referral-row.link { padding: 8px 8px 8px 12px; }
+.referral-row.link input { flex: 1; min-width: 0; border: 0; color: var(--text-2); background: transparent; font-family: var(--mono); font-size: var(--text-sm); }
+.invite-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.invite-stats > div { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); font-size: var(--text-sm); }
+.invite-stats span { color: var(--text-2); }
+.invite-stats b { color: var(--accent-strong); font-size: var(--text-base); }
+.referral-row .btn { flex: none; white-space: nowrap; }
+@media (max-width: 480px) {
+  .referral-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .referral-row.link input { flex: auto; width: 100%; min-height: 30px; }
+  .invite-stats { grid-template-columns: 1fr; }
+}
+}

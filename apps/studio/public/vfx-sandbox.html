@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>VFX Sandbox</title>
+</head>
+<body>
+  <script type="module" nonce="__AC_VFX_NONCE__">
+    const CORE_ORDER = ["math.js", "timeline.js", "bezier.js", "index-surface.js", "ribbon.js"];
+    const dataUrls = Object.create(null);
+    let runnerDataUrl = null;
+    let initPromise = null;
+    // 严格按 pluginSetHash 作用域复用的单槽热 Worker（仅用于 "bake"，"verify" 永远使用全新一次性 Worker）
+    let warmBakeSlot = null;
+    let bakeSerialTail = Promise.resolve();
+
+    function utf8ToBase64(text) {
+      const bytes = new TextEncoder().encode(String(text));
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function toDataUrl(jsCode) {
+      return "data:text/javascript;base64," + utf8ToBase64(jsCode);
+    }
+
+    function nextExecMsgId() {
+      return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : "sb_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+    }
+
+    function rewriteCoreImports(source, urlMap) {
+      return String(source || "").replace(
+        /(from\s*["']|import\s*["'])(?:\/sdk\/core\/|\.\.\/\.\.\/sdk\/core\/|\.\.\/\.\.\/core\/|\.\/)([a-zA-Z0-9_-]+\.js)(["'])/g,
+        (full, pre, file, post) => {
+          const target = urlMap[file];
+          return target ? pre + target + post : full;
+        }
+      );
+    }
+
+    function rewriteCustomJsAssets(customJsAssets, urlMap) {
+      if (!Array.isArray(customJsAssets)) return [];
+      return customJsAssets.map((item) => ({
+        ...item,
+        code: typeof item?.code === "string" ? rewriteCoreImports(item.code, urlMap) : item?.code,
+      }));
+    }
+
+    function canonicalizeCustomJsAssets(customJsAssets) {
+      if (!Array.isArray(customJsAssets) || customJsAssets.length === 0) return "[]";
+      const tuples = [];
+      for (const item of customJsAssets) {
+        if (!item || typeof item !== "object") continue;
+        tuples.push([
+          typeof item.kind === "string" ? item.kind : String(item.kind ?? ""),
+          typeof item.id === "string" ? item.id : String(item.id ?? ""),
+          typeof item.code === "string" ? item.code : String(item.code ?? ""),
+        ]);
+      }
+      tuples.sort((a, b) => {
+        if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;
+        if (a[1] !== b[1]) return a[1] < b[1] ? -1 : 1;
+        if (a[2] !== b[2]) return a[2] < b[2] ? -1 : 1;
+        return 0;
+      });
+      return JSON.stringify(tuples);
+    }
+
+    function preparePayload(action, payload, urlMap) {
+      if (!payload || typeof payload !== "object") return payload;
+      const next = structuredClone(payload);
+      if (action === "verify" && typeof next.code === "string") {
+        next.code = rewriteCoreImports(next.code, urlMap);
+      }
+      if (action === "bake" && Array.isArray(next.customJsAssets)) {
+        next.customJsAssets = rewriteCustomJsAssets(next.customJsAssets, urlMap);
+      }
+      return next;
+    }
+
+    function terminateWarmBakeWorker(expectedWorker) {
+      if (!warmBakeSlot) return;
+      if (expectedWorker && warmBakeSlot.worker !== expectedWorker) return;
+      const w = warmBakeSlot.worker;
+      warmBakeSlot = null;
+      try {
+        w.onmessage = null;
+        w.onerror = null;
+        w.onmessageerror = null;
+      } catch {}
+      try { w.terminate(); } catch {}
+    }
+
+    function attachIdleWarmGuards(slot) {
+      const { worker } = slot;
+      worker.onmessage = (ev) => {
+        const raw = ev?.data;
+        if (raw && typeof raw === "object" && raw.__sandboxFatal === true) {
+          terminateWarmBakeWorker(worker);
+        }
+      };
+      worker.onerror = () => {
+        terminateWarmBakeWorker(worker);
+      };
+      worker.onmessageerror = () => {
+        terminateWarmBakeWorker(worker);
+      };
+    }
+
+    function registerSdk(sdkCoreSources, runnerSource) {
+      terminateWarmBakeWorker();
+      for (const key of Object.keys(dataUrls)) {
+        delete dataUrls[key];
+      }
+      runnerDataUrl = null;
+
+      for (const file of CORE_ORDER) {
+        const raw = sdkCoreSources?.[file];
+        if (typeof raw !== "string") {
+          throw new Error("Missing SDK core source: " + file);
+        }
+        const dataCode = rewriteCoreImports(raw, dataUrls);
+        dataUrls[file] = toDataUrl(dataCode);
+      }
+
+      if (typeof runnerSource !== "string" || !runnerSource.trim()) {
+        throw new Error("Missing SDK sandbox runner source");
+      }
+      const lockdownPreamble = [
+        "(function(){",
+        "  const g = typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : undefined);",
+        "  try {",
+        "    const blocked = ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'EventSource', 'Worker', 'SharedWorker', 'BroadcastChannel', 'MessageChannel', 'MessagePort', 'RTCDataChannel', 'RTCPeerConnection', 'importScripts', 'WebTransport', 'caches', 'indexedDB', 'cookieStore', 'ReportingObserver', 'BackgroundFetchManager', 'PaymentRequest', 'LockManager'];",
+        "    const stop = new Set([Object.prototype, typeof EventTarget !== 'undefined' ? EventTarget.prototype : null]);",
+        "    for (const k of blocked) {",
+        "      for (let cur = g ? Object.getPrototypeOf(g) : null; cur && !stop.has(cur); cur = Object.getPrototypeOf(cur)) {",
+        "        if (Object.prototype.hasOwnProperty.call(cur, k)) {",
+        "          try { Object.defineProperty(cur, k, { value: undefined, writable: false, configurable: false }); } catch { try { delete cur[k]; } catch {} }",
+        "        }",
+        "      }",
+        "      if (g) {",
+        "        try { Object.defineProperty(g, k, { value: undefined, writable: false, configurable: false }); } catch { try { g[k] = undefined; } catch {} }",
+        "      }",
+        "    }",
+        "    if (g && g.navigator && typeof g.navigator === 'object') {",
+        "      for (const nk of ['sendBeacon', 'serviceWorker', 'locks', 'storage', 'usb', 'hid', 'serial', 'bluetooth']) {",
+        "        for (let np = Object.getPrototypeOf(g.navigator); np && np !== Object.prototype; np = Object.getPrototypeOf(np)) {",
+        "          if (Object.prototype.hasOwnProperty.call(np, nk)) {",
+        "            try { Object.defineProperty(np, nk, { value: undefined, writable: false, configurable: false }); } catch { try { delete np[nk]; } catch {} }",
+        "          }",
+        "        }",
+        "        try { Object.defineProperty(g.navigator, nk, { value: undefined, writable: false, configurable: false }); } catch {}",
+        "      }",
+        "    }",
+        "  } catch {}",
+        "  try {",
+        "    const ps = [Function.prototype, Object.getPrototypeOf(async function(){}), Object.getPrototypeOf(function*(){}), Object.getPrototypeOf(async function*(){})];",
+        "    for (const p of ps) { if (p) Object.defineProperty(p, 'constructor', { value: null, writable: false, configurable: false }); }",
+        "  } catch {}",
+        "  try {",
+        "    const freeze = Object.freeze;",
+        "    const typedProto = typeof Uint8Array !== 'undefined' ? Object.getPrototypeOf(Uint8Array.prototype) : null;",
+        "    const iterProto = typeof Symbol !== 'undefined' && Array.prototype[Symbol.iterator] ? Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())) : null;",
+        "    const intrinsics = [",
+        "      Object.prototype,",
+        "      Array.prototype,",
+        "      Function.prototype,",
+        "      Object.getPrototypeOf(async function(){}),",
+        "      Object.getPrototypeOf(function*(){}),",
+        "      Object.getPrototypeOf(async function*(){}),",
+        "      String.prototype,",
+        "      Number.prototype,",
+        "      Boolean.prototype,",
+        "      RegExp.prototype,",
+        "      Date.prototype,",
+        "      typeof Symbol !== 'undefined' ? Symbol.prototype : null,",
+        "      typeof BigInt !== 'undefined' ? BigInt.prototype : null,",
+        "      Map.prototype,",
+        "      Set.prototype,",
+        "      WeakMap.prototype,",
+        "      WeakSet.prototype,",
+        "      Promise.prototype,",
+        "      Error.prototype,",
+        "      TypeError.prototype,",
+        "      RangeError.prototype,",
+        "      SyntaxError.prototype,",
+        "      ReferenceError.prototype,",
+        "      URIError.prototype,",
+        "      EvalError.prototype,",
+        "      ArrayBuffer.prototype,",
+        "      typeof SharedArrayBuffer !== 'undefined' ? SharedArrayBuffer.prototype : null,",
+        "      DataView.prototype,",
+        "      typedProto,",
+        "      iterProto,",
+        "      typeof Int8Array !== 'undefined' ? Int8Array.prototype : null,",
+        "      typeof Uint8Array !== 'undefined' ? Uint8Array.prototype : null,",
+        "      typeof Uint8ClampedArray !== 'undefined' ? Uint8ClampedArray.prototype : null,",
+        "      typeof Int16Array !== 'undefined' ? Int16Array.prototype : null,",
+        "      typeof Uint16Array !== 'undefined' ? Uint16Array.prototype : null,",
+        "      typeof Int32Array !== 'undefined' ? Int32Array.prototype : null,",
+        "      typeof Uint32Array !== 'undefined' ? Uint32Array.prototype : null,",
+        "      typeof Float32Array !== 'undefined' ? Float32Array.prototype : null,",
+        "      typeof Float64Array !== 'undefined' ? Float64Array.prototype : null,",
+        "      typeof BigInt64Array !== 'undefined' ? BigInt64Array.prototype : null,",
+        "      typeof BigUint64Array !== 'undefined' ? BigUint64Array.prototype : null,",
+        "      Math,",
+        "      JSON,",
+        "      typeof Reflect !== 'undefined' ? Reflect : null,",
+        "      Array,",
+        "      Number,",
+        "      String,",
+        "      Boolean,",
+        "      Map,",
+        "      Set,",
+        "      WeakMap,",
+        "      WeakSet,",
+        "      Promise,",
+        "      ArrayBuffer,",
+        "      DataView,",
+        "      Object",
+        "    ];",
+        "    for (const target of intrinsics) {",
+        "      if (target && (typeof target === 'object' || typeof target === 'function')) {",
+        "        try { freeze(target); } catch {}",
+        "      }",
+        "    }",
+        "  } catch {}",
+        "})();",
+      ].join("\n");
+      const workerUnhandledRejectionGuard = [
+        "(function(){",
+        "  if (typeof self !== 'undefined' && typeof self.addEventListener === 'function' && typeof self.postMessage === 'function') {",
+        "    self.addEventListener('unhandledrejection', function(ev) {",
+        "      try {",
+        "        const reason = ev && ev.reason;",
+        "        const message = reason && reason.message ? reason.message : String(reason || 'Unhandled promise rejection');",
+        "        self.postMessage({ __sandboxFatal: true, message });",
+        "      } catch {}",
+        "    });",
+        "  }",
+        "})();",
+      ].join("\n");
+      runnerDataUrl = toDataUrl(
+        lockdownPreamble + "\n" + workerUnhandledRejectionGuard + "\n" + rewriteCoreImports(runnerSource, dataUrls)
+      );
+    }
+
+    /**
+     * 一次性隔离 data: Module Worker（用于 verify 及未提供合法 pluginSetHash 的兜底执行）。
+     * 每次执行完无论成功/失败/超时均无条件 terminate()，严禁跨 verify 复用线程。
+     */
+    function runInDisposableDataWorker(action, payload, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        if (typeof Worker !== "function") {
+          reject(new Error("当前浏览器环境不支持隔离 Web Worker，已拒绝执行自定义插件"));
+          return;
+        }
+        if (!runnerDataUrl) {
+          reject(new Error("Sandbox runner not initialized"));
+          return;
+        }
+        let worker;
+        try {
+          worker = new Worker(runnerDataUrl, { type: "module" });
+        } catch (err) {
+          reject(new Error("无法启动跨线程安全沙箱 Worker: " + (err?.message || err)));
+          return;
+        }
+
+        const execMsgId = nextExecMsgId();
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          try { worker.terminate(); } catch {}
+          reject(new Error("沙箱执行超时 (" + timeoutMs + "ms)"));
+        }, timeoutMs);
+
+        worker.onmessage = (ev) => {
+          if (settled) return;
+          const raw = ev?.data;
+          if (raw && typeof raw === "object" && raw.__sandboxFatal === true) {
+            settled = true;
+            clearTimeout(timer);
+            try { worker.terminate(); } catch {}
+            reject(new Error("worker_unhandled_rejection: " + (raw.message || "Unhandled promise rejection")));
+            return;
+          }
+          if (!raw || typeof raw !== "object" || raw.id !== execMsgId) return;
+          settled = true;
+          clearTimeout(timer);
+          try { worker.terminate(); } catch {}
+          const { id: _id, jobId: _jobId, ...clean } = raw;
+          resolve(clean);
+        };
+
+        worker.onerror = (ev) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { worker.terminate(); } catch {}
+          reject(new Error("worker_error: " + (ev?.message || "Worker load error")));
+        };
+
+        worker.onmessageerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { worker.terminate(); } catch {}
+          reject(new Error("worker_error: Worker message deserialize error"));
+        };
+
+        try {
+          const prepared = preparePayload(action, payload, dataUrls);
+          worker.postMessage({ id: execMsgId, action, payload: prepared });
+        } catch (err) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            try { worker.terminate(); } catch {}
+            reject(err);
+          }
+        }
+      });
+    }
+
+    /**
+     * 按 pluginSetHash 严格作用域复用的单槽预热 bake Worker：
+     * - 仅当 pluginSetHash 与规范化 customJsAssets 双重完全一致且 !busy 时才复用热 Worker；
+     * - 插件集合变化（pluginSetHash 不同）时立即 terminate() 旧 Worker 并重建干净线程；
+     * - 任何超时、worker error、messageerror、unhandledrejection 或烘焙报错（ok === false）均立即 terminate() 并清空热槽。
+     */
+    function runBakeInWarmPooledWorker(payload, timeoutMs) {
+      if (typeof Worker !== "function") {
+        return Promise.reject(new Error("当前浏览器环境不支持隔离 Web Worker，已拒绝执行自定义插件"));
+      }
+      if (!runnerDataUrl) {
+        return Promise.reject(new Error("Sandbox runner not initialized"));
+      }
+
+      const pluginSetHash = typeof payload?.pluginSetHash === "string" ? payload.pluginSetHash.trim() : "";
+      if (!pluginSetHash) {
+        terminateWarmBakeWorker();
+        return runInDisposableDataWorker("bake", payload, timeoutMs).then((res) => ({
+          ...res,
+          warmHit: false,
+        }));
+      }
+
+      const canonicalAssets = canonicalizeCustomJsAssets(payload?.customJsAssets);
+      const canReuse = Boolean(
+        warmBakeSlot &&
+        !warmBakeSlot.busy &&
+        warmBakeSlot.pluginSetHash === pluginSetHash &&
+        warmBakeSlot.canonicalAssets === canonicalAssets
+      );
+
+      let slot;
+      let warmHit = false;
+      if (canReuse) {
+        slot = warmBakeSlot;
+        slot.busy = true;
+        warmHit = true;
+      } else {
+        terminateWarmBakeWorker();
+        let worker;
+        try {
+          worker = new Worker(runnerDataUrl, { type: "module" });
+        } catch (err) {
+          return Promise.reject(new Error("无法启动跨线程安全沙箱 Worker: " + (err?.message || err)));
+        }
+        slot = {
+          worker,
+          pluginSetHash,
+          canonicalAssets,
+          preparedAssets: rewriteCustomJsAssets(payload?.customJsAssets, dataUrls),
+          busy: true,
+        };
+        warmBakeSlot = slot;
+      }
+
+      const { worker } = slot;
+      const execMsgId = nextExecMsgId();
+
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const failAndTerminate = (err) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          terminateWarmBakeWorker(worker);
+          reject(err);
+        };
+
+        const timer = setTimeout(() => {
+          failAndTerminate(new Error("沙箱执行超时 (" + timeoutMs + "ms)"));
+        }, timeoutMs);
+
+        worker.onmessage = (ev) => {
+          if (settled) return;
+          const raw = ev?.data;
+          if (raw && typeof raw === "object" && raw.__sandboxFatal === true) {
+            failAndTerminate(new Error("worker_unhandled_rejection: " + (raw.message || "Unhandled promise rejection")));
+            return;
+          }
+          if (!raw || typeof raw !== "object" || raw.id !== execMsgId) return;
+          settled = true;
+          clearTimeout(timer);
+          const { id: _id, jobId: _jobId, ...clean } = raw;
+          if (clean.ok === false) {
+            terminateWarmBakeWorker(worker);
+          } else if (warmBakeSlot === slot) {
+            slot.busy = false;
+            attachIdleWarmGuards(slot);
+          } else {
+            try { worker.terminate(); } catch {}
+          }
+          resolve({ ...clean, warmHit, pluginSetHash });
+        };
+
+        worker.onerror = (ev) => {
+          failAndTerminate(new Error("worker_error: " + (ev?.message || "Worker load error")));
+        };
+
+        worker.onmessageerror = () => {
+          failAndTerminate(new Error("worker_error: Worker message deserialize error"));
+        };
+
+        try {
+          const prepared = {
+            ...payload,
+            customJsAssets: slot.preparedAssets,
+          };
+          worker.postMessage({ id: execMsgId, jobId: execMsgId, action: "bake", payload: prepared });
+        } catch (err) {
+          failAndTerminate(err instanceof Error ? err : new Error(String(err)));
+        }
+      });
+    }
+
+    function enqueueWarmBake(payload, timeoutMs) {
+      const run = () => runBakeInWarmPooledWorker(payload, timeoutMs);
+      const next = bakeSerialTail.then(run, run);
+      bakeSerialTail = next.then(() => undefined, () => undefined);
+      return next;
+    }
+
+    /**
+     * 在 opaque null-origin 沙箱内使用 `data:` Module Worker 启动真正独立线程的隔离执行环境。
+     * - `verify` 永远使用全新一次性 Worker 并立即 terminate()；
+     * - `bake` 在同一 `pluginSetHash` 下串行复用单个预热 Worker，插件变化或任意错误/超时立即 terminate() 重建。
+     * 严禁静默回退到共享渲染主线程（防止 `while(true){}` 死循环冻结整个浏览器标签页）。
+     */
+    function runInDataWorker(action, payload, timeoutMs) {
+      if (action === "bake") {
+        return enqueueWarmBake(payload, timeoutMs);
+      }
+      return runInDisposableDataWorker(action, payload, timeoutMs);
+    }
+
+    function collectTransferables(value, out, seen = new Set()) {
+      if (!value || typeof value !== "object") return;
+      if (ArrayBuffer.isView(value)) {
+        if (value.buffer && !seen.has(value.buffer)) {
+          seen.add(value.buffer);
+          out.push(value.buffer);
+        }
+        return;
+      }
+      if (Array.isArray(value)) {
+        for (const item of value) collectTransferables(item, out, seen);
+        return;
+      }
+      for (const val of Object.values(value)) {
+        collectTransferables(val, out, seen);
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      terminateWarmBakeWorker();
+    });
+
+    window.addEventListener("message", async (event) => {
+      if (event.source !== window.parent) return;
+      const msg = event.data;
+      if (!msg || typeof msg !== "object") return;
+
+      if (msg.type === "dispose") {
+        terminateWarmBakeWorker();
+        return;
+      }
+
+      if (msg.type === "init") {
+        try {
+          initPromise = Promise.resolve().then(() => registerSdk(msg.sdkCoreSources, msg.runnerSource));
+          await initPromise;
+          window.parent.postMessage({ type: "init-ack", ok: true }, "*");
+        } catch (err) {
+          window.parent.postMessage({
+            type: "init-ack",
+            ok: false,
+            error: err?.message || String(err),
+          }, "*");
+        }
+        return;
+      }
+
+      if (msg.type === "exec") {
+        const { requestId, execAction, action, payload, timeoutMs = 4000 } = msg;
+        const targetAction = execAction || action;
+        try {
+          if (initPromise) await initPromise;
+          const result = await runInDataWorker(targetAction, payload, timeoutMs);
+          const transfer = [];
+          collectTransferables(result, transfer);
+          window.parent.postMessage({ type: "exec-result", requestId, ok: true, result }, "*", transfer);
+        } catch (err) {
+          window.parent.postMessage({
+            type: "exec-result",
+            requestId,
+            ok: false,
+            error: err?.message || String(err),
+          }, "*");
+        }
+      }
+    });
+
+    window.parent.postMessage({ type: "sandbox-ready" }, "*");
+  </script>
+</body>
+</html>

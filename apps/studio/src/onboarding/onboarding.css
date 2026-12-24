@@ -1,0 +1,1675 @@
+/* ==========================================================================
+   Cupertino Clean × AssetClean Mecha-Cat — 工作台、编辑器与新手引导样式
+   纯白 #FFFFFF + 柔和 #F5F5F7 + Cupertino 蓝 #0071E3 + 机甲猫 AI 暖橙 #C2410C
+   严格遵守：0 [nested-cards]、0 [side-tab]、0 [dark-glow]、WCAG AA >=4.5:1
+   ========================================================================== */
+@layer feature {
+/* ---------- 通用胶囊按钮微调 ---------- */
+.ob-pill-btn {
+  border-radius: 999px;
+  padding-inline: 15px;
+}
+
+/* 工作台页头及欢迎引导。 */
+.workbench .wb-page {
+  padding-top: 26px;
+}
+
+.workbench .wb-page-head {
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.wb-head-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.workbench .wb-page-head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.wb-engine-drop {
+  position: relative;
+}
+
+.wb-head-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.wb-engine-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.wb-engine-inline:hover,
+.wb-engine-inline.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.wb-engine-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* 兼容 smoke:browser .quick-card 选择器，呈现 Apple 柔和药丸次按钮 */
+.wb-page-actions .btn.wb-new-blank-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.wb-page-actions .btn.wb-new-blank-btn:hover:not(:disabled) {
+  border-color: var(--line-2);
+  background: var(--bg-3);
+  transform: none;
+}
+
+.wb-page-actions .wb-import-pill {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+
+.wb-page-actions .wb-more-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* ---------- 工作台极简单行欢迎条（0 nested-cards） ---------- */
+.ob-welcome {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+
+.ob-welcome-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ob-welcome-tag {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--ai);
+  background: var(--ai-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.ob-welcome-line {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.ob-welcome-copy {
+  display: grid;
+  flex: 1;
+  gap: 7px;
+  min-width: 240px;
+}
+
+.ob-welcome-copy strong {
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.ob-engine-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ob-engine-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-2);
+  background: var(--card);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ob-engine-pill:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.ob-engine-pill.on {
+  color: var(--on-accent);
+  background: var(--primary);
+}
+
+.ob-welcome-ctas {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ob-dismiss-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--text-3);
+}
+
+.ob-intent-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.ob-intent-prefix {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.ob-intent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-2);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color 0.14s, background 0.14s;
+}
+
+.ob-intent-link:hover:not(:disabled) {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.ob-intent-dot {
+  color: var(--line-2);
+}
+
+.ob-intent-more {
+  margin-left: auto;
+  color: var(--accent-strong);
+}
+
+/* ---------- 侧栏极简无框新手进度条（原生融入侧栏，0 悬浮白盒） ---------- */
+.ob-side-card {
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.ob-side-card.done {
+  background: var(--ok-soft);
+}
+
+.ob-side-head {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text);
+  background: transparent;
+  text-align: left;
+  transition: background 0.14s;
+}
+
+.ob-side-head:hover {
+  background: var(--hover);
+}
+
+.ob-side-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ob-side-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.ob-side-card.done .ob-side-title {
+  color: var(--ok);
+}
+
+.ob-side-count {
+  color: var(--accent-strong);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-side-card.done .ob-side-count {
+  color: var(--ok);
+}
+
+.ob-side-bar {
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+
+.ob-side-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.ob-side-card.done .ob-side-bar > span {
+  background: var(--ok);
+}
+
+.ob-side-next {
+  display: block;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-side-list {
+  display: grid;
+  gap: 2px;
+  padding: 4px 8px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.ob-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.ob-check-item:hover {
+  background: var(--hover);
+}
+
+.ob-check-item.done {
+  color: var(--text-3);
+}
+
+.ob-check-dot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--palette-white);
+}
+
+.ob-check-item.done .ob-check-dot {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.ob-check-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-hide-link {
+  justify-self: end;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border: 0;
+  color: var(--text-3);
+  background: transparent;
+  font-size: var(--text-sm);
+}
+
+.ob-hide-link:hover {
+  color: var(--text);
+}
+
+/* ---------- 工作台快捷工具入口 ---------- */
+.wb-tool-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 0;
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--bg-2);
+  text-align: left;
+  transition: background 0.16s, transform 0.16s;
+}
+
+.wb-tool-tile:hover:not(:disabled) {
+  background: var(--bg-3);
+  transform: translateY(-1px);
+}
+
+.wb-tool-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--text-2);
+  background: var(--card);
+}
+
+.wb-tool-tile.accent .wb-tool-icon {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.wb-tool-tile.ai .wb-tool-icon {
+  color: var(--ai);
+  background: var(--ai-soft);
+}
+
+.wb-tool-tile.ok .wb-tool-icon {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.wb-tool-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-tool-arrow {
+  flex: none;
+  color: var(--text-3);
+  transition: transform 0.14s, color 0.14s;
+}
+
+.wb-tool-tile:hover:not(:disabled) .wb-tool-arrow {
+  color: var(--text);
+  transform: translateX(2px);
+}
+
+.wb-tool-text strong {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-tool-text span {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 工作台项目大缩略图卡片（对齐 apple-3-workbench.png） ---------- */
+.workbench .wb-section {
+  padding-top: 26px;
+}
+
+.workbench .section-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.workbench .project-grid, .workbench .ui-skeleton-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.workbench .project-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg-2);
+  box-shadow: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.workbench .project-card:hover {
+  border-color: var(--line-2);
+  box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--palette-black) 14%, transparent);
+  transform: translateY(-2px);
+}
+
+.workbench .project-thumb, .workbench .ui-skeleton-card > i {
+  aspect-ratio: 16 / 9.6;
+  padding: 12px;
+  border-bottom: 0;
+  background-color: var(--bg-2);
+}
+
+.workbench .project-thumb img {
+  border-radius: 12px;
+  box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--palette-black) 28%, transparent);
+}
+
+.workbench .project-meta, .workbench .ui-skeleton-meta {
+  padding: 10px 16px 14px;
+  background: var(--card);
+}
+
+.workbench .wb-empty {
+  border-radius: 20px;
+  border-color: var(--line-2);
+  background: var(--bg-2);
+}
+
+/* ---------- 编辑器 Apple 清爽壳体（对齐 apple-4-editor.png） ---------- */
+/* 顶栏右侧统一 Cupertino Blue 药丸拆分导出键（无 border-left 反模式） */
+.ed-split-export {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.ed-export-buttons {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+}
+.ed-export-buttons .btn {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ed-export-buttons .btn:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--on-accent);
+}
+
+.ed-split-export .ed-export-main {
+  height: 32px;
+  padding: 0 11px 0 14px;
+}
+
+.ed-split-export .ed-export-caret {
+  width: 30px;
+  height: 32px;
+  padding: 0 2px 0 0;
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--on-accent) 28%, transparent);
+}
+
+.ed-export-menu {
+  min-width: 248px;
+}
+
+.editor-mode .share-btn {
+  border-radius: var(--r-pill);
+  border-color: transparent;
+  background: var(--bg-2);
+  box-shadow: none;
+}
+
+.editor-mode .share-btn:hover {
+  background: var(--bg-3);
+}
+
+/* 左侧面板：柔和 #F5F5F7 底 + 单行折叠场景 + Cupertino Blue 选中行 */
+.editor-mode .left-panel .tree-row {
+  height: 31px;
+  border-radius: var(--r-sm);
+}
+.editor-mode .left-panel .tree-row.on {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.editor-mode .left-panel .tree-row.on :is(.tree-icon, .tree-caret, .tree-eye, .tree-lock, .tree-flag, .tree-comp, .tree-anim) {
+  color: inherit;
+}
+
+.ed-left-tabs-bar {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+}
+
+.ed-left-tabs-bar .panel-tabs {
+  flex: 1;
+  border-bottom: 0;
+}
+
+.ed-left-tabs-bar .panel-tabs button {
+  white-space: nowrap;
+  gap: 4px;
+  padding-inline: 2px;
+}
+
+.ed-left-collapse {
+  align-self: center;
+  margin-right: 6px;
+}
+
+.ed-left-restore {
+  position: absolute;
+  top: 34px;
+  left: 34px;
+  z-index: var(--z-sticky);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  background: var(--glass);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  backdrop-filter: blur(16px);
+}
+
+.ed-left-restore:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+
+/* 单场景折叠行（释放 ~150px 给图层树） */
+.scene-compact-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+}
+
+.scene-compact-row > .icon {
+  color: var(--primary);
+}
+
+.scene-compact-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.scene-compact-dim {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右侧属性检查器：纯白 #FFFFFF + Apple 胶囊分段标签 + 柔和无框 #F5F5F7 输入胶囊 */
+.editor-mode .right-panel {
+  background: var(--card);
+  border-left: 1px solid var(--line);
+}
+
+.ed-right-tabs-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ed-right-tabs-bar .panel-tabs.four {
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 0;
+  border-bottom: 0;
+}
+.ed-right-tabs-bar .panel-tabs.four button {
+  height: 46px;
+  gap: 4px;
+  padding: 0 2px;
+  border-radius: 0;
+  font-size: var(--text-sm);
+}
+.ed-right-tabs-bar .panel-tabs.four button.on {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.ed-right-tabs-bar .panel-tabs.four .tab-ai .icon {
+  color: var(--ai);
+}
+
+.ed-notes-tab-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--r-md);
+  color: var(--text-3);
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color 0.15s, background 0.15s;
+}
+
+.ed-notes-tab-btn:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.ed-notes-tab-btn.on {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+/* 状态栏紧凑保存圆点 & 新手引导重播入口 */
+.save-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+}
+
+.save-label {
+  font-style: normal;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.save-indicator.ok .save-label {
+  color: var(--ok);
+}
+
+.save-indicator.ok .save-dot {
+  background: var(--ok);
+}
+
+.save-indicator.warn .save-dot {
+  background: var(--warn);
+}
+
+.save-indicator.err .save-dot {
+  background: var(--err);
+}
+
+/* 引导条激活时，把顶部画布提示挪到右上角缩放控件（bottom≈72px）下方，绝不与缩放条或底部引导条重叠 */
+.studio.has-active-tour .toast-dock {
+  top: 78px;
+  bottom: auto;
+  max-width: min(500px, calc(100% - 48px));
+}
+
+@media (max-width: 1240px) {
+  .save-label {
+    display: none;
+  }
+}
+
+.sb-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.sb-tour-btn:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+/* 展开顶栏下拉菜单或提示浮层时自动抬高顶栏层级，保证菜单始终位于新手引导遮罩之上 */
+.studio.editor-mode .appbar:has(.menu-pop),
+.studio.editor-mode .appbar:has(.popover[open]) {
+  z-index: var(--z-modal);
+}
+
+/* ---------- 画布互动聚光灯遮罩（SVG 挖空 + 防误点护带 + 底部浮卡） ---------- */
+.ob-spotlight-guards {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ob-spot-z, var(--z-tour));
+  pointer-events: none;
+}
+
+.ob-spotlight-guard {
+  position: fixed;
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+.ob-spotlight-svg {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ob-spot-z, var(--z-tour)) + 1);
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  animation: ob-spotlight-fade 0.2s ease;
+}
+
+.ob-spotlight-dim {
+  fill: color-mix(in srgb, var(--palette-slate-2) 56%, transparent);
+}
+
+:root[data-theme="dark"] .ob-spotlight-dim {
+  fill: color-mix(in srgb, var(--palette-slate-1) 72%, transparent);
+}
+
+.ob-spotlight-cutout {
+  /* 跨区切换步骤时瞬时精准重定位，避免长距离慢速滑移误遮目标面板 */
+}
+
+.ob-spotlight-secondary-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--palette-white) 32%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+:root[data-theme="dark"] .ob-spotlight-secondary-ring {
+  stroke: color-mix(in srgb, var(--palette-slate-5) 52%, transparent);
+}
+
+.ob-spotlight-glow {
+  fill: none;
+  stroke: color-mix(in srgb, var(--palette-ocean-2) 28%, transparent);
+  stroke-width: 8;
+}
+
+:root[data-theme="dark"] .ob-spotlight-glow {
+  stroke: color-mix(in srgb, var(--palette-sky-1) 30%, transparent);
+}
+
+.ob-spotlight-ring {
+  fill: none;
+  stroke: var(--palette-ocean-2);
+  stroke-width: 2.5;
+}
+
+:root[data-theme="dark"] .ob-spotlight-ring {
+  stroke: var(--palette-sky-1);
+}
+
+.ob-spotlight-corners {
+  fill: none;
+  stroke: var(--palette-orange-3);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .ob-spotlight-corners {
+  stroke: var(--palette-orange-4);
+}
+
+.ob-spotlight-ring.ping {
+  animation: ob-spotlight-ping 0.45s ease;
+}
+
+@keyframes ob-spotlight-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ob-spotlight-ping {
+  0% {
+    stroke: var(--palette-orange-3);
+    stroke-width: 5.5;
+  }
+  100% {
+    stroke: var(--palette-ocean-2);
+    stroke-width: 2.5;
+  }
+}
+
+:root[data-theme="dark"] .ob-spotlight-ring.ping {
+  animation: ob-spotlight-ping-dark 0.45s ease;
+}
+
+@keyframes ob-spotlight-ping-dark {
+  0% {
+    stroke: var(--palette-orange-4);
+    stroke-width: 5.5;
+  }
+  100% {
+    stroke: var(--palette-sky-1);
+    stroke-width: 2.5;
+  }
+}
+
+@keyframes ob-rpg-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ob-rpg-caret-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes ob-rpg-speech-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- RPG 机甲猫向导贴身对话气泡（智能锚定 + 超清大字 + 尖角指向） ---------- */
+.ob-tour {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: calc(var(--ob-spot-z, var(--z-tour)) + 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: min(556px, calc(100vw - 40px));
+  padding: 16px 20px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transform: translateX(-50%);
+  overflow: visible;
+  transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pop-in 0.2s ease;
+}
+
+.ob-tour-done {
+  border-color: var(--ok-line);
+}
+
+/* RPG 四角 L 型微角标 */
+.ob-rpg-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border-color: var(--ai);
+  border-style: solid;
+  border-width: 0;
+}
+
+.ob-rpg-corner.tl {
+  top: 6px;
+  left: 6px;
+  border-top-width: 2.5px;
+  border-left-width: 2.5px;
+}
+
+.ob-rpg-corner.tr {
+  top: 6px;
+  right: 6px;
+  border-top-width: 2.5px;
+  border-right-width: 2.5px;
+}
+
+.ob-rpg-corner.bl {
+  bottom: 6px;
+  left: 6px;
+  border-bottom-width: 2.5px;
+  border-left-width: 2.5px;
+}
+
+.ob-rpg-corner.br {
+  right: 6px;
+  bottom: 6px;
+  border-right-width: 2.5px;
+  border-bottom-width: 2.5px;
+}
+
+/* 对话气泡尖角（随智能锚定方位精准指向亮窗中心） */
+.ob-rpg-tail {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border-style: solid;
+  border-color: var(--accent-line);
+  border-width: 0;
+  pointer-events: none;
+}
+
+.ob-rpg-tail.tail-bottom {
+  top: -10px;
+  left: var(--ob-caret-pos, 50%);
+  border-top-width: 2px;
+  border-left-width: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ob-rpg-tail.tail-top {
+  bottom: -10px;
+  left: var(--ob-caret-pos, 50%);
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ob-rpg-tail.tail-right {
+  top: var(--ob-caret-pos, 50%);
+  left: -10px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ob-rpg-tail.tail-left {
+  top: var(--ob-caret-pos, 50%);
+  right: -10px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* 顶栏：探出式 66×66 机甲猫立绘 + RPG 角色铭牌 + 跳过 */
+.ob-tour-rpg-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 36px;
+}
+
+.ob-rpg-portrait {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-top: -36px;
+  padding: 4px;
+  border: 2px solid var(--ai);
+  border-radius: var(--r-lg);
+  background: var(--code-bg);
+  box-shadow: var(--shadow-md);
+  animation: ob-rpg-float 3.2s ease-in-out infinite;
+}
+
+.ob-rpg-portrait.is-victory {
+  border-color: var(--ok);
+}
+
+.ob-rpg-portrait .brand-mark {
+  border-radius: var(--r-md);
+}
+
+.ob-rpg-status-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--ok);
+}
+
+.ob-rpg-nameplate {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ob-rpg-speaker {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--r-sm);
+  color: var(--code-text);
+  background: var(--code-bg);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ob-rpg-speaker.ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.ob-tour-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-tour-kicker.ok {
+  color: var(--ok);
+}
+
+/* 大字号高对比 NPC 对话主区 */
+.ob-tour-heading {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 2px 0;
+}
+
+.ob-rpg-speech {
+  animation: ob-rpg-speech-in 0.2s ease;
+}
+
+.ob-tour-heading strong {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+.ob-tour-desc {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.66;
+}
+
+.ob-tour-ok-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  color: var(--ok);
+  background: var(--ok-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* 底部动作栏：快捷键轻提示 + 大号易点操作按钮 */
+.ob-tour-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-top: 2px;
+}
+
+.ob-rpg-keyhint {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ob-tour-actions {
+  display: flex;
+  flex: none;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ob-tour-actions button {
+  white-space: nowrap;
+}
+
+.ob-tour-skip {
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--text-3);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ob-tour-skip:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.ob-tour-prev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ob-tour-prev:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--accent-line);
+  background: var(--bg-3);
+}
+
+.ob-tour-prev:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ob-rpg-skill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--ai-strong);
+  background: var(--ai-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.ob-rpg-skill-btn:hover {
+  color: var(--ai-strong);
+  background: color-mix(in srgb, var(--ai) 14%, var(--card));
+  transform: translateY(-1px);
+}
+
+.ob-rpg-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.ob-rpg-caret-arrow {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  animation: ob-rpg-caret-nudge 1.1s ease-in-out infinite;
+}
+
+/* RPG 任务进度条（清晰大字 + 零嵌套阴影） */
+.ob-tour-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--ob-step-cols, 4), minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.ob-tour-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-md);
+  color: var(--text-2);
+  background: var(--bg-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ob-tour-step-pill > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-tour-step-pill:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.ob-tour-step-pill.on {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+
+.ob-tour-step-pill.past {
+  color: var(--text-2);
+}
+
+.ob-tour-step-dot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  background: var(--bg-3);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.ob-tour-step-pill.on .ob-tour-step-dot {
+  color: var(--on-accent);
+  background: var(--primary);
+}
+
+.ob-tour-step-pill.past .ob-tour-step-dot {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-rpg-portrait,
+  .ob-rpg-caret-arrow,
+  .ob-rpg-speech {
+    animation: none;
+  }
+  .ob-tour {
+    transition: none;
+  }
+}
+
+/* 引导步骤轻柔目标区高亮（绝不阻挡点击） */
+.studio.tour-focus-layers .left-panel {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.studio.tour-focus-inspector .right-panel {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.studio.tour-focus-center .ed-center-pill {
+  box-shadow: 0 0 0 2px var(--primary), 0 0 0 5px var(--accent-soft);
+}
+
+.studio.tour-focus-export .ed-split-export {
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 0 2px var(--primary), 0 0 0 6px var(--accent-soft);
+}
+
+/* ---------- 工作台 AI 设置：Pro / Team BYOK 专属状态样式 ---------- */
+.setting-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: var(--palette-orange-1);
+  background: var(--palette-orange-6);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .ai-tier-badge {
+  color: var(--palette-orange-5);
+  background: color-mix(in srgb, var(--palette-orange-2) 24%, transparent);
+}
+
+.ai-mode-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ai-mode-pill.ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.ai-mode-pill.pro {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+/* 首次提示占独立行。全高工坊把剩余空间交给工作区，云端页随内容滚动。 */
+.studio-content:has(> .ob-microtip) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.ob-microtip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.wb-projects-shell > .ob-microtip {
+  margin-top: 16px;
+  border: 0;
+  border-radius: var(--r-md);
+}
+
+.ob-microtip-copy {
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.ob-microtip-copy strong {
+  margin-inline-end: .65em;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ob-microtip-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ob-microtip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  color: var(--accent-strong);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ob-microtip-link:hover {
+  text-decoration: underline;
+}
+
+/* 窄屏编辑器的引导与底部面板切换共用布局，不覆盖画布、状态消息或面板。 */
+.workspace-nav:has(> .ob-tour) {
+  flex-wrap: wrap;
+}
+
+.studio-content:has(> .ob-tour) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.studio-content:has(> .ob-tour) > .fs-page {
+  width: 100%;
+  overflow-y: auto;
+}
+
+:is(.workspace-nav, .studio-content) > .ob-tour.is-compact {
+  position: static;
+  z-index: var(--z-base);
+  flex: 0 0 100%;
+  width: 100%;
+  max-height: 46dvh;
+  overflow: auto;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 0;
+  background: var(--bg-2);
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+.workspace-nav > .ob-tour {
+  order: -1;
+}
+
+.workspace-nav .ob-tour-step-pill {
+  justify-content: center;
+  padding-inline: 1px;
+}
+
+.workspace-nav :is(.ob-rpg-corner, .ob-tour-step-dot) {
+  display: none;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1100px) {
+  .ob-tour-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ob-tour.is-compact {
+  container-type: inline-size;
+  gap: 8px;
+  padding: 10px;
+  overflow: auto;
+  .ob-tour-rpg-top {
+    gap: 8px;
+    min-height: 30px;
+  }
+  .ob-rpg-portrait,
+  .ob-rpg-portrait .brand-mark {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    animation: none;
+  }
+  .ob-rpg-keyhint, .ob-rpg-speaker, .ob-rpg-status-dot, .ob-rpg-tail {
+    display: none;
+  }
+  .ob-tour-heading strong {
+    font-size: var(--text-base);
+  }
+  .ob-tour-desc {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .ob-tour-actions button {
+    padding-inline: 10px;
+  }
+  .ob-tour-actions {
+    justify-content: end;
+  }
+  .ob-tour-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 0;
+  }
+}
+
+@container (min-width: 28rem) {
+  .ob-tour.is-compact .ob-tour-steps {
+    grid-template-columns: repeat(var(--ob-step-cols), minmax(0, 1fr));
+  }
+}
+
+.workspace-nav > .ob-tour.is-compact .ob-tour-steps {
+  grid-template-columns: repeat(var(--ob-step-cols), minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workbench .wb-side {
+    gap: 8px;
+    padding: 10px 12px;
+    border-right: 0;
+  }
+  .ob-side-card,
+  .wb-brand-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ob-welcome {
+    padding: 14px;
+  }
+  .ob-intent-more {
+    margin-left: 0;
+  }
+  .ob-microtip {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 8px;
+    padding: 8px 12px;
+  }
+  .ob-microtip-actions {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+}

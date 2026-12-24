@@ -1,0 +1,44 @@
+{
+  "name": "@cocos-ui-studio/psd-import",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "PSD → UIIR v2 项目包转换（浏览器与 Node 共用）",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "import": "./node/index.mjs"
+    }
+  },
+  "bin": {
+    "psd2package": "./bin/psd2package.mjs",
+    "skin": "./bin/skin.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "node"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cocos-ui-studio/uiir": "file:../uiir",
+    "ag-psd": "^31.0.2",
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

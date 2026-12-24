@@ -1,0 +1,384 @@
+@layer feature {
+  .gs-modal:has(.gs-review) {
+    width: min(786px, 94vw);
+  }
+  .gs-review,
+  .gs-trace,
+  .gs-route-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .gs-review {
+    gap: 16px;
+  }
+  .gs-review-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(178px, 28%);
+    gap: 22px;
+    align-items: start;
+  }
+  .gs-trace-plot {
+    border: 1px solid var(--g-line);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at center, var(--g-line) 0.8px, transparent 1px) 0 0/18px 18px,
+      var(--g-sunk);
+    overflow: hidden;
+  }
+  .gs .gs-route-map {
+    width: 100%;
+    height: clamp(168px, 28vh, 248px);
+    display: block;
+    padding: 8px 6px 2px;
+  }
+  .gs-map-key,
+  .gs-trace-controls,
+  .gs-trace-position,
+  .gs-route-settings,
+  .gs-route-actions,
+  .gs-route-status,
+  .gs-route-events,
+  .gs-route-summary strong,
+  .gs-route-settings label,
+  .gs-route-summary dl > div,
+  .gs-usage > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gs-map-key,
+  .gs-trace-position,
+  .gs-trace-controls,
+  .gs-route-settings,
+  .gs-route-summary dt,
+  .gs-usage {
+    font-size: 12px;
+    color: var(--g-muted);
+  }
+  .gs-map-key {
+    justify-content: center;
+    gap: 16px;
+    padding: 4px 0 10px;
+    flex-wrap: wrap;
+  }
+  .gs-map-key span:first-child,
+  .gs-route-summary .pass {
+    color: var(--g-accent);
+  }
+  .gs-map-key span:nth-child(2) {
+    color: var(--g-reward);
+  }
+  .gs .gs-map-key svg {
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+  }
+  .gs-trace-controls {
+    background: var(--g-toolbar);
+    border-top: 1px solid var(--g-line);
+    padding: 4px 12px 4px 3px;
+  }
+  .gs-trace-controls button {
+    color: var(--g-accent);
+  }
+  .gs .gs-trace-controls input[type="range"] {
+    flex: 1;
+    padding: 0;
+    min-width: 0;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--g-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .gs-trace-controls output {
+    min-width: 65px;
+    text-align: right;
+    color: var(--g-fg);
+  }
+  .gs-trace-position,
+  .gs-route-summary dl > div,
+  .gs-usage > div {
+    justify-content: space-between;
+  }
+  .gs-trace-position span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .gs-trace-position span:last-child {
+    font:
+      12px/1.6 ui-monospace,
+      monospace;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .gs .gs-first-change {
+    background: var(--g-control);
+    color: var(--g-warning);
+    align-self: flex-start;
+  }
+  .gs-route-events {
+    flex-wrap: wrap;
+    max-height: 74px;
+    overflow: auto;
+    gap: 6px;
+    padding: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-scroll-thumb) transparent;
+  }
+  .gs-route-events button {
+    height: 30px;
+    padding-inline: 8px;
+    background: var(--g-control);
+    font-size: 12px;
+    color: var(--g-body);
+  }
+  .gs-route-events .incident,
+  .gs .gs-route-warning {
+    color: var(--g-warning);
+  }
+  .gs-route-summary {
+    gap: 10px;
+  }
+  .gs-route-summary strong {
+    font-size: 22px;
+    color: var(--g-warning);
+    line-height: 1.3;
+  }
+  .gs .gs-route-summary strong svg {
+    width: 22px;
+    height: 22px;
+  }
+  .gs-route-summary dl {
+    margin: 0;
+    border-block: 1px solid var(--g-line);
+    padding-block: 7px;
+  }
+  .gs-route-summary dl > div {
+    padding: 4px 0;
+  }
+  .gs-route-summary dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .gs-route-summary p,
+  .gs-reference {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--g-body);
+    overflow-wrap: anywhere;
+  }
+  .gs-reference small,
+  .gs-usage small {
+    display: block;
+  }
+  .gs-route-settings,
+  .gs-route-actions {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .gs-route-settings {
+    border-top: 1px solid var(--g-line);
+    padding-top: 12px;
+    justify-content: space-between;
+  }
+  .gs-route-settings button {
+    height: 30px;
+    font-size: 12px;
+    color: var(--g-body);
+  }
+  .gs-route-settings label {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--g-body);
+  }
+  .gs-route-settings input {
+    accent-color: var(--g-accent);
+    margin: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .gs-route-actions button:not(.primary) {
+    background: var(--g-control);
+  }
+  .gs-route-status {
+    color: var(--g-accent);
+  }
+  .gs-route-status span {
+    flex: 1;
+  }
+  .gs-usage {
+    margin-top: 10px;
+    border-top: 1px solid var(--g-line);
+    padding: 8px 0 0;
+    line-height: 1.8;
+    font-variant-numeric: tabular-nums;
+  }
+  .gs-usage summary {
+    cursor: pointer;
+    color: var(--g-body);
+  }
+  .gs-review .gs-trace-feedback svg {
+    display: none;
+  }
+  .gs-usage summary:focus-visible {
+    outline: 2px solid var(--g-focus);
+  }
+  @media (max-width: 720px) {
+    .gs .gs-autotest span {
+      display: none;
+    }
+    .gs .gs-autotest {
+      height: 38px;
+    }
+    .gs-review-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .gs-route-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .gs-route-summary strong {
+      grid-area: 1/1;
+      font-size: 18px;
+    }
+    .gs-route-summary :is(dl, p, .gs-reference, small:not(:first-child)) {
+      grid-column: 1/-1;
+    }
+    .gs-route-summary dl {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .gs-route-summary dl > div {
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 3px;
+    }
+    .gs .gs-route-map {
+      height: clamp(136px, 20dvh, 204px);
+    }
+    .gs-review .gs-reference {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .gs-review .gs-route-summary dl {
+      padding-block: 4px;
+    }
+    .gs-review .gs-trace-feedback svg {
+      display: block;
+    }
+    .gs-review .gs-trace-feedback span {
+      display: none;
+    }
+    .gs-review .gs-route-settings {
+      padding-top: 8px;
+    }
+    .gs-review .gs-route-summary p {
+      line-height: 1.55;
+    }
+    .gs-review .gs-route-summary {
+      gap: 6px;
+    }
+    .gs-review .gs-map-key {
+      padding-block: 2px 6px;
+    }
+    .gs-trace {
+      gap: 7px;
+    }
+    .gs-modal:has(.gs-review) > div {
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .gs-review {
+      gap: 12px;
+    }
+  }
+  @media (max-width: 480px) {
+    .gs-review {
+      gap: 9px;
+    }
+    .gs-route-actions {
+      gap: 5px;
+    }
+    .gs-route-actions button {
+      height: 38px;
+      gap: 4px;
+      padding-inline: 6px;
+    }
+    .gs-route-actions button[aria-label] {
+      width: 34px;
+    }
+    .gs-route-actions button[data-testid] {
+      flex: 1 0 auto;
+    }
+    .gs .gs-route-actions button[data-testid] svg {
+      display: none;
+    }
+    .gs-route-actions .gs-fill {
+      display: none;
+    }
+    .gs-modal:has(.gs-review) {
+      width: calc(100vw - 20px);
+      max-height: calc(100dvh - 24px);
+      max-width: calc(100vw - 20px);
+    }
+    .gs-modal:has(.gs-review) > div {
+      padding: 9px 12px 11px;
+      gap: 7px;
+    }
+    .gs .gs-route-summary strong {
+      font-size: 17px;
+    }
+    .gs .gs-route-summary strong svg {
+      width: 18px;
+      height: 18px;
+    }
+    .gs .gs-route-map {
+      height: clamp(122px, 19dvh, 184px);
+    }
+    .gs-route-settings {
+      gap: 6px;
+    }
+    .gs-map-key {
+      gap: 9px;
+    }
+  }
+  @media (max-width: 380px) {
+    .gs-review .gs-trace-position span:last-child {
+      white-space: normal;
+    }
+    .gs .gs-first-change {
+      padding-inline: 6px;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .gs .gs-route-settings label {
+      font-size: 12px;
+    }
+    .gs .gs-route-settings button {
+      padding-inline: 3px;
+    }
+    .gs-top .gs-brand,
+    .gs-top .gs-undo {
+      flex-shrink: 0;
+    }
+    .gs .gs-autotest,
+    .gs .gs-top .gs-file {
+      padding: 0 6px;
+    }
+    .gs .gs-top .primary {
+      padding: 0 8px;
+    }
+  }
+}

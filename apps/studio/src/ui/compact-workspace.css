@@ -1,0 +1,85 @@
+@layer feature {
+  .workspace-nav, .skin-mobile-actions { display: none; }
+  .studio.skin-mode { grid-template-rows: 50px minmax(0, 1fr) auto; }
+  .studio.skin-mode.skin-page-workspace { grid-template-rows: minmax(0, 1fr) auto; }
+  .studio:is(.editor-mode, .skin-mode) .statusbar { min-height: 28px; }
+  .statusbar .ui-toast ~ .sb-spacer, .skin-mode .statusbar:has(.ui-toast) > :not(.ui-toast) { display: none; }
+  .skin-mode .statusbar .sb-item { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 899px) {
+    .studio:is(.editor-mode, .skin-mode):has(> .workspace-nav) {
+      grid-template-rows: 48px minmax(0, 1fr) auto auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .studio.skin-mode.skin-page-workspace { grid-template-rows: minmax(0, 1fr) auto auto; }
+    .studio .workspace[data-pane], .studio.editor-mode .workspace[data-pane].no-left {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .workspace[data-pane] > :is(.canvas-col, .panel, .skin-mobile-actions) {
+      grid-area: 1 / 1;
+      min-width: 0;
+      min-height: 0;
+    }
+    .studio .workspace[data-pane] > .panel { margin: 0; border: none; border-radius: 0; }
+    .workspace[data-pane]:not([data-pane="canvas"]) > .canvas-col { visibility: hidden; pointer-events: none; }
+    .studio .workspace[data-pane]:not([data-pane="left"]) > .left-panel,
+    .studio .workspace[data-pane]:not([data-pane="right"]) > .right-panel,
+    .studio .workspace[data-pane] .ed-left-restore,
+    .studio:is(.editor-mode, .skin-mode) > .statusbar:not(:has(.ui-toast)),
+    .studio:is(.editor-mode, .skin-mode) > .statusbar > :not(.ui-toast) { display: none; }
+    .statusbar .ui-toast { padding-block: 6px; }
+    .workspace[data-pane="actions"] .skin-mobile-actions {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      padding: 18px;
+      overflow: auto;
+    }
+    .workspace-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      padding: 3px 6px max(3px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--card);
+    }
+    .workspace-nav .ui-button {
+      flex: 1 1 auto;
+      flex-direction: column;
+      height: auto;
+      min-height: 48px;
+      padding: 4px;
+      gap: 2px;
+      font-size: var(--text-xs);
+      color: var(--text-2);
+    }
+    .workspace-nav [aria-pressed="true"] { color: var(--accent-strong); background: var(--accent-soft); }
+    .studio.editor-mode .appbar { display: flex; padding-inline: 8px; gap: 6px; }
+    .studio.editor-mode .appbar-left { flex: 1; gap: 4px; min-width: 0; }
+    .studio.editor-mode .appbar-center, .editor-mode .appbar .appbar-sep,
+    .editor-mode .appbar .brand-name, .editor-mode .appbar .ed-menu-trigger > :is(span, .chev),
+    .editor-mode .appbar .project-field > .icon,
+    .editor-mode .appbar-actions > :not(.theme-toggle, .save-indicator) { display: none; }
+    .studio.editor-mode .appbar-actions { flex: none; gap: 2px; }
+    .editor-mode .appbar .appbar-brand { padding-inline: 2px; }
+    .editor-mode .appbar .ed-menu-trigger { padding-inline: 6px; }
+    .editor-mode .appbar-left .project-field { flex: 1; min-width: 0; padding: 2px; }
+    .editor-mode .project-field input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+    .editor-mode .appbar .history-btns { display: flex; }
+    .editor-mode .ed-unified-menu { position: static; }
+    .editor-mode .ed-unified-pop { inset-inline: 8px; top: 100%; width: auto; }
+    .editor-mode .ed-unified-body { grid-template-columns: minmax(78px, 28%) minmax(0, 1fr); }
+    .editor-mode .ed-unified-pop .menu-kbd { display: none; }
+    .editor-mode .ed-unified-pop .ed-unified-cat { padding-inline: 6px; }
+    .editor-mode .canvas-col .tool-dock { max-width: calc(100% - 12px); gap: 2px; padding: 4px; }
+    .editor-mode .tool-dock .dock-btn { width: clamp(28px, 9vw, 38px); min-width: 0; height: 38px; padding: 0; }
+    .editor-mode .tool-dock .dock-aigc-btn span, .editor-mode .tool-dock .dock-sep { display: none; }
+    .editor-mode .tool-dock .menu-pop { max-width: calc(100vw - 20px); }
+    .editor-mode .canvas-hud .zoom-slider { display: none; }
+    .editor-mode .canvas-hud { gap: 4px; }
+    .editor-mode .canvas-hud .fit-target { max-width: 110px; }
+    .editor-mode .canvas-col .zoom-controls { padding-inline: 3px; gap: 2px; }
+  }
+}

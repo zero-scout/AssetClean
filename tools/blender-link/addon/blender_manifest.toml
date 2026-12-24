@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+id = "assetclean_link"
+version = "1.0.0"
+name = "AssetClean Link"
+tagline = "Send a selected mesh to a paired local AssetClean scene"
+maintainer = "AssetClean AI"
+type = "add-on"
+tags = ["Import-Export"]
+blender_version_min = "5.1.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Write GLB models and an index in the selected folder"

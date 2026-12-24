@@ -1,0 +1,44 @@
+/* 编辑器 AIGC 面板里的“AI 生图”（按需加载，晚于 styles.css 和 shell.css）。类名都以 aig- 开头。 */
+@layer feature {
+.aig-body { overscroll-behavior: contain; }
+.aig-stack { display: grid; gap: 14px; }
+.aig-note { margin: 0; font-size: var(--text-sm); line-height: 1.6; }
+.aig-note.err { color: var(--err-text); }
+.aig-note.ok { color: var(--ok); }
+.aig-card { display: grid; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+.aig-card.err { border-color: var(--err-line); background: var(--err-soft); }
+.aig-card p { margin: 0; color: var(--text-2); font-size: var(--text-sm); line-height: 1.6; overflow-wrap: anywhere; }
+.aig-card.err p:first-of-type { color: var(--err-text); }
+.aig-card .muted { line-height: 1.6; }
+.aig-state { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: var(--text-base); font-weight: 600; }
+.aig-card.err .aig-state { color: var(--err-text); }
+.aig-prompt { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.aig-bar { position: relative; height: 6px; overflow: hidden; border-radius: var(--r-pill); background: var(--active); }
+.aig-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: var(--r-pill); background: var(--text-2); animation: aig-slide 1.4s ease-in-out infinite; }
+@keyframes aig-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.aig-preview { display: grid; place-items: center; width: 100%; max-height: 220px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background-color: var(--card); cursor: zoom-in; }
+.aig-preview img { display: block; width: auto; max-width: 100%; height: auto; max-height: 218px; object-fit: contain; }
+.aig-preview-lg { max-height: 60vh; cursor: default; }
+.aig-preview-lg img { max-height: 58vh; }
+.aig-broken { display: inline-flex; align-items: center; gap: 6px; padding: 24px 12px; color: var(--text-3); font-size: var(--text-sm); }
+.aig-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.aig-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--text-2); font-size: var(--text-sm); }
+.aig-confirm span { flex: 1 1 100%; }
+.aig-recent { display: grid; gap: 7px; margin-top: 16px; }
+.aig-recent ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.aig-recent li button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border: 0; border-radius: var(--r-sm); color: var(--text); background: transparent; text-align: left; }
+.aig-recent li button:hover { background: var(--hover); }
+.aig-recent li button.on { background: var(--active); }
+.aig-thumb { display: grid; flex: none; place-items: center; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-3); background-color: var(--card); background-size: 8px 8px; }
+.aig-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.aig-thumb .aig-broken { padding: 0; font-size: 0; }
+.aig-recent-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.aig-recent-text strong { overflow: hidden; font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.aig-recent-text small { color: var(--text-3); font-size: var(--text-sm); }
+.aig-foot { align-items: center; }
+.aigc-foot .aig-quota { display: block; flex: 1; min-width: 0; line-height: 1.5; }
+.aig-foot a.btn { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aig-bar i { animation-duration: 3s; }
+}
+}
