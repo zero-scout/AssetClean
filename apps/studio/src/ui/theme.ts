@@ -5,8 +5,15 @@ export type Theme = "light" | "dark";
 
 const KEY = "cus-theme";
 
-// 首屏由两套 HTML 共用的 theme-init.v1.js 确定，不再二次推断。
-let current: Theme = typeof document !== "undefined" && document.documentElement?.dataset?.theme === "dark" ? "dark" : "light";
+function initialTheme(): Theme {
+  if (typeof document === "undefined") return "light";
+  const theme = document.documentElement?.dataset?.theme;
+  if (theme === "dark" || theme === "light") return theme;
+  // The independent theme script can arrive after the application on a slow connection.
+  try { return window.localStorage.getItem(KEY) === "dark" ? "dark" : "light"; }
+  catch { return "light"; }
+}
+let current: Theme = initialTheme();
 const listeners = new Set<() => void>();
 
 function apply(theme: Theme) {

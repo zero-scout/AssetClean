@@ -2,6 +2,7 @@ import { createNode, createProject, type StudioProject, type UiNode } from "../m
 import { assetUsers, effectiveLockedIds } from "../editor/ai/nodes";
 import { revokeProjectUrls } from "../project-lifecycle";
 import { voyageAnimations, voyageAssets, type Skin } from "./voyageArt";
+import type { SampleSheets } from "./voyageSheets";
 
 const sizes: Record<string, [number, number]> = {
   "七日签到弹窗": [1280, 720], "商城": [1280, 720], "大厅主界面": [1920, 1080],
@@ -170,11 +171,18 @@ export function voyageLayout(name: string) {
   return { project, keys: [...keys] };
 }
 
-export async function createTemplateProject(name: string, skin: Skin = "sunny"): Promise<StudioProject> {
+export async function createTemplateProject(name: string, skin: Skin = "sunny", sample?: SampleSheets): Promise<StudioProject> {
   const { project, keys } = voyageLayout(name);
-  const { assets, canvases } = await voyageAssets(keys, skin, project.canvas.height > project.canvas.width);
+  const { assets, canvases } = await voyageAssets(keys, skin, project.canvas.height > project.canvas.width, sample);
   project.assets = assets;
-  if (name === "大厅主界面") project.animations = await voyageAnimations(canvases);
+  if (name === "大厅主界面") {
+    try {
+      project.animations = await voyageAnimations(canvases, sample?.slash, sample?.signal);
+    } catch (error) {
+      revokeProjectUrls(project);
+      throw error;
+    }
+  }
   return project;
 }
 

@@ -252,7 +252,7 @@ export function FramesExport({ activeFrames, animName, fps, loop, ctx, busy, set
         </>
       )}
       <button type="button" className="btn btn-ghost btn-sm" disabled={busy || activeFrames.length === 0} onClick={() => void downloadAtlasZip()}>
-        <Icon name="download" size={13} />图集 + .plist + .anim
+        <Icon name="download" size={13} />图集 + .plist + .anim.json
       </button>
       <button type="button" className="btn btn-ghost btn-sm" disabled={busy || activeFrames.length === 0} onClick={() => void downloadPngZip()}>
         <Icon name="download" size={13} />PNG 序列 (.zip)

@@ -109,7 +109,11 @@ export async function enterStudio() {
   const initial = await api<Status>("beta/status").catch(() => null);
   if (!initial || typeof initial.closed !== "boolean" || initial.channel !== boot.channel
       || (boot.channel && initial.closed) || (!boot.channel && boot.release === "beta" && !initial.closed)) {
-    document.getElementById("root")!.textContent = "无法核验访问权限。请检查连接后刷新。";
+    const retry = document.getElementById("boot-retry");
+    if (retry?.firstChild) {
+      retry.firstChild.textContent = "无法核验访问权限。请检查连接后刷新。";
+      retry.dataset.show = "1";
+    } else document.getElementById("root")!.textContent = "无法核验访问权限。请检查连接后刷新。";
     return false;
   }
   if (!initial.closed) {

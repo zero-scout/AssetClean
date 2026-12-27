@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ComponentType, type DragEvent } from "react";
 import { SITE_SUBPAGE_CHUNKS } from "../../route-chunks";
+import { RouteFallback } from "../../stale";
 import type { SitePage } from "../../router";
 import type { Notice } from "../chrome";
 import { Icon } from "../Icon";
@@ -61,7 +62,7 @@ export function Site({ name, sub, busy, notice, go, onEnter, onImport, onDropFil
     >
       <SiteNav current={name} go={go} onEnter={onEnter} />
       <main ref={mainRef} className={`site-main page-${name}`} key={pageKey}>
-        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+        <Suspense fallback={<RouteFallback><div style={{ minHeight: "100vh" }} /></RouteFallback>}>
           <Page go={go} sub={sub} busy={busy} notice={notice} onEnter={onEnter} onImport={onImport} />
         </Suspense>
       </main>

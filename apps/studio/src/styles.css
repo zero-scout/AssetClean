@@ -22,6 +22,19 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 
 @layer primitives {
+.boot-retry {
+  padding: 1rem;
+  margin: 0;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--text-2);
+}
+.boot-retry a { color: var(--accent); }
+#boot-retry:not([data-show]) { animation: reveal-retry 9s step-end; }
+@keyframes reveal-retry {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .icon { flex: none; }
 .muted { color: var(--text-3); font-size: var(--text-sm); font-weight: 500; }

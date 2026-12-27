@@ -1,4 +1,6 @@
 import { assetPath, type StudioAnimation, type StudioAsset } from "../model";
+import { loadSheet, loadVoyageSheets, type SampleSheets } from "./voyageSheets";
+import { voyagePng } from "./voyagePng";
 
 export type Skin = "sunny" | "glacier";
 
@@ -6,17 +8,6 @@ const items = [
   "coin", "gem", "energy", "compass", "calendar", "bag", "shop", "mail",
   "chest", "open", "star", "trophy", "scope", "potion", "hat", "ship",
 ];
-
-async function sheet(name: string) {
-  const img = new Image();
-  img.src = `${import.meta.env.BASE_URL}starport/voyage/${name}.webp`;
-  await img.decode();
-  return img;
-}
-
-function png(canvas: HTMLCanvasElement) {
-  return new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("无法生成星港贴图")), "image/png"));
-}
 
 function surface(width: number, height: number) {
   const canvas = document.createElement("canvas");
@@ -93,15 +84,11 @@ function panel(kind: string, ice: boolean) {
   return ctx;
 }
 
-export async function voyageAssets(keys: string[], skin: Skin, portrait: boolean) {
+export async function voyageAssets(keys: string[], skin: Skin, portrait: boolean, sample?: SampleSheets) {
   const ice = skin === "glacier";
-  const lobby = keys.includes("captain");
-  const [scene, atlas, cats, ports, deck] = await Promise.all([
-    sheet(lobby ? "horizon-" + skin : skin), sheet("items-" + skin),
-    lobby ? sheet("captains") : null, lobby ? sheet("ports") : null, lobby ? sheet("deck") : null,
-  ]);
+  const { scene, atlas, cats, ports, deck } = sample ?? await loadVoyageSheets(skin, keys.includes("captain"));
   const canvases = new Map<string, HTMLCanvasElement>();
-  const assets = await Promise.all(keys.map(async (key): Promise<StudioAsset> => {
+  const layers = keys.map(key => {
     let ctx: CanvasRenderingContext2D;
     let inset = 0;
     if (key === "sky") {
@@ -138,33 +125,35 @@ export async function voyageAssets(keys: string[], skin: Skin, portrait: boolean
       ctx = panel(key, ice);
       inset = key === "fill" || key === "track" ? 7 : 24;
     }
+    canvases.set(key, ctx.canvas);
+    return { key, inset, canvas: ctx.canvas };
+  });
+  const blobs = await voyagePng(layers.map(layer => layer.canvas), sample?.signal);
+  sample?.signal?.throwIfAborted();
+  const assets = layers.map(({ key, inset, canvas }, i): StudioAsset => {
     const id = "voyage_" + key;
     const fileName = key + ".png";
-    const { width, height } = ctx.canvas;
-    canvases.set(key, ctx.canvas);
-    const blob = await png(ctx.canvas);
+    const { width, height } = canvas;
+    const blob = blobs[i]!;
     return {
       id, fileName, relativePath: assetPath(fileName, id), source: "manual", width, height,
       mimeType: "image/png", blob, previewUrl: URL.createObjectURL(blob),
       ...(inset ? { slice: { top: inset, bottom: inset, left: inset, right: inset } } : {}),
     };
-  }));
+  });
   return { assets, canvases };
 }
 
-export async function voyageAnimations(images: Map<string, HTMLCanvasElement>): Promise<StudioAnimation[]> {
-  const slash = new Image();
-  slash.src = `${import.meta.env.BASE_URL}starport/slash.png`;
-  await slash.decode();
-  async function clip(id: string, name: string, size: number, count: number, fps: number, draw: (ctx: CanvasRenderingContext2D, i: number) => void): Promise<StudioAnimation> {
+export async function voyageAnimations(images: Map<string, HTMLCanvasElement>, source?: HTMLImageElement, signal?: AbortSignal): Promise<StudioAnimation[]> {
+  const slash = source ?? await loadSheet("slash.png");
+  function clip(id: string, name: string, size: number, count: number, fps: number, draw: (ctx: CanvasRenderingContext2D, i: number) => void) {
     const width = size, height = id === "slash" ? 88 : size;
-    const frames = await Promise.all(Array.from({ length: count }, async (_, i) => {
+    const frames = Array.from({ length: count }, (_, i) => {
       const ctx = surface(width, height);
       draw(ctx, i);
-      const blob = await png(ctx.canvas);
-      return { id: id + i, name: id + "_" + i, width, height, blob, previewUrl: URL.createObjectURL(blob) };
-    }));
-    return { id, name, width, height, frames, fps, loop: "once", createdAt: Date.now() };
+      return ctx.canvas;
+    });
+    return { id, name, width, height, frames, fps };
   }
   function burst(ctx: CanvasRenderingContext2D, i: number) {
     if (i < 0) return;
@@ -175,7 +164,7 @@ export async function voyageAnimations(images: Map<string, HTMLCanvasElement>): 
       ctx.drawImage(images.get("star")!, 128 + r * Math.cos(a) - s/2, 128 + r * Math.sin(a) - s/2, s, s);
     }
   }
-  return Promise.all([
+  const clips = [
     clip("slash", "次元斩击", 192, 45, 30, (ctx, i) => ctx.drawImage(slash, i%5*192, Math.floor(i/5)*88, 192,88,0,0,192,88)),
     clip("reward", "奖励星芒", 256, 14, 20, burst),
     clip("unlock", "开启宝箱", 256, 20, 20, (ctx, i) => {
@@ -183,5 +172,15 @@ export async function voyageAnimations(images: Map<string, HTMLCanvasElement>): 
       ctx.drawImage(images.get(i < 6 ? "chest" : "open")!, (256-size)/2, 220-size, size, size);
       burst(ctx, i-6);
     }),
-  ]);
+  ];
+  const blobs = await voyagePng(clips.flatMap(c => c.frames), signal);
+  signal?.throwIfAborted();
+  let index = 0;
+  return clips.map(({ id, name, width, height, frames, fps }) => ({
+    id, name, width, height, fps, loop: "once", createdAt: Date.now(),
+    frames: frames.map((_, i) => {
+      const blob = blobs[index++]!;
+      return { id: id + i, name: id + "_" + i, width, height, blob, previewUrl: URL.createObjectURL(blob) };
+    }),
+  }));
 }

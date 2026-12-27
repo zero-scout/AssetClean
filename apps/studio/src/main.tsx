@@ -14,13 +14,18 @@ import "./styles/primitives.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./styles.css";
 
+const retry = document.getElementById("boot-retry");
+if (retry) retry.dataset.started = "1";
+try { sessionStorage.removeItem("assetclean.boot-retry"); } catch { /* 本机存储不可用时只提供手动重试。 */ }
 installStaleGuard();
 // 旧哈希网址换成普通路径、邮件链接里的令牌读进内存——必须在第一次渲染之前
 initRouting();
 
 const initialRoute = parseRoute(window.location.pathname);
 
-void enterStudio().then(async allowed => {
+if (retry && (retry.dataset.missingStyles || document.querySelector<HTMLLinkElement>('link[rel="stylesheet"]')?.sheet === null)) {
+  retry.dataset.show = "1";
+} else void enterStudio().then(async allowed => {
   if (!allowed) return;
   await preloadInitialRoute(initialRoute).catch(() => undefined);
   createRoot(document.getElementById("root")!).render(

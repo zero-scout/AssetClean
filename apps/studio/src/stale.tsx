@@ -1,4 +1,14 @@
-import { Component, type ReactNode } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
+
+export function RouteFallback({ children }: { children?: ReactNode }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 9000);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!slow) return children;
+  return <p className="boot-retry" role="status">页面加载较慢，可以继续等待或<a href="" data-reload>重新加载</a>。</p>;
+}
 
 /* ==========================================================================
    发布新版本之后，已经打开的旧页面去请求已经不存在的分包（懒加载页面）会失败：

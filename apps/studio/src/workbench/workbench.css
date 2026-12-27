@@ -2242,6 +2242,7 @@
   display: grid;
   gap: 6px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .workbench .wb-settings-page .setting-row .switch { flex: none; width: 40px; height: 24px; }
 .workbench .wb-settings-page .setting-row .switch span { width: 20px; height: 20px; }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FBFAF6" />
-    <script src="/theme-init.v1.js"></script>
+    <script src="/theme-init.v1.js" async></script>
     <meta name="description" content="AssetClean AI 面向游戏开发者与团队：在浏览器本机免费解析分层 PSD，还原按钮、九宫格与位图字体，原生导出 Cocos 3.x / 2.x、Unity、Godot 4 与 Unreal UMG 资产包，并内置 AI 创作、无损换皮、像素技能特效工坊与 32+ 预设音效库。" />
     <link rel="canonical" href="" />
     <meta property="og:type" content="website" />
@@ -23,7 +23,9 @@
     <title>AssetClean AI · 一站式 AI 游戏 UI 与资产管线</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p class="boot-retry" id="boot-retry">页面还没加载完成，请检查网络。<a href="" data-reload>重新加载</a></p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

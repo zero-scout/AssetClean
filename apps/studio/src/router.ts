@@ -231,7 +231,7 @@ export function initRouting(): void {
 function interceptLinkClick(event: MouseEvent): void {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const anchor = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-  if (!anchor || (anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download")) return;
+  if (!anchor || (anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download") || anchor.hasAttribute("data-reload")) return;
   const url = new URL(anchor.href, window.location.href);
   if (url.origin !== window.location.origin || /^\/(?:terms|privacy)\/?$/.test(url.pathname) || /^\/beta(?:\/|$)/.test(url.pathname) || /^\/(api|assets)\//.test(url.pathname) || /\.[a-z0-9]+$/i.test(url.pathname)) return;
   // 同一页的片段跳转（#锚点）不拦截

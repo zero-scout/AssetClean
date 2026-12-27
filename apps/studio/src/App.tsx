@@ -31,6 +31,8 @@ import {
 } from "./project-lifecycle";
 import { clearAiPanelCaches } from "./editor/ai/cache-registry";
 import { markChecklistDone, requestEditorTour } from "./onboarding/onboarding";
+import { useSampleLoader } from "./onboarding/useSampleLoader";
+import { RouteFallback } from "./stale";
 import { AccountPageChunk, EditorChunk, SiteChunk, STUDIO_CHUNKS, WorkbenchChunk } from "./route-chunks";
 // 编辑器和工作台各自一个包：访客只看官网时不下载它们
 // 本机项目库和项目模型（带 UIIR 校验）只在进编辑器、存项目时才用到
@@ -138,7 +140,9 @@ function AppShell() {
   const [bundleImportKey, setBundleImportKey] = useState(0);
   const [notice, setNotice] = useState<Notice>(IDLE_NOTICE);
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [operationBusy, setBusy] = useState(false);
+  const sampleLoader = useSampleLoader(route);
+  const busy = operationBusy || sampleLoader.loading;
   const [newDialog, setNewDialog] = useState(false);
   const [figmaDialog, setFigmaDialog] = useState(false);
   const [autosave, setAutosave] = useState(() => loadPrefs().autosave);
@@ -210,12 +214,12 @@ function AppShell() {
 
   // 首页直达大厅，教学入口继续打开签到示例。
   useEffect(() => {
-    const demo = takeQueryParam("demo");
-    if (demo === "sample") {
-      void openSampleProject(true);
-    } else if (demo === "lobby") {
-      void createFromTemplate("大厅主界面");
-    }
+    const timer = window.setTimeout(() => {
+      const demo = takeQueryParam("demo");
+      if (demo === "sample") void openSampleProject(true);
+      else if (demo === "lobby") void createFromTemplate("大厅主界面");
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [route]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- 保存到本机 ----------
@@ -668,46 +672,24 @@ function AppShell() {
     if (file) void importFile(file);
   }
 
-  async function openSampleProject(startTour = true, command?: CommandId) {
-    if (!(await prepareLeaveOrReplaceProject())) return;
-    void EditorChunk.preload();
-    setBusy(true);
-    try {
-      const [{ createStarportSampleProject }, { newProjectId }] = await Promise.all([
-        import("./onboarding/SampleProject"),
-        loadStorage(),
-      ]);
-      const sample = await createStarportSampleProject();
+  function openSampleProject(startTour = true, command?: CommandId) {
+    return sampleLoader.open(prepareLeaveOrReplaceProject, (sample, id) => {
       if (startTour) requestEditorTour();
-      const id = newProjectId();
       if (command) canvasEntry.current = { id, command };
       enterEditor(sample, { id, source: "psd" }, [], {
         tone: "success",
         message: command ? "已打开内置示例《星港七日签到》，可以直接试用所选工具。" : "已打开内置示例《星港七日签到》，可跟着底部 4 步轻引导快速体验。",
       });
-    } catch (error) {
-      setNotice({ tone: "error", message: `加载示例项目失败：${error instanceof Error ? error.message : String(error)}` });
-    } finally {
-      setBusy(false);
-    }
+    });
   }
 
-  async function createFromTemplate(name: string, skin: "sunny" | "glacier" = "sunny") {
-    if (!(await prepareLeaveOrReplaceProject())) return;
-    void EditorChunk.preload();
-    setBusy(true);
-    try {
-      const [{ createTemplateProject }, { newProjectId }] = await Promise.all([import("./workbench/templates"), loadStorage()]);
-      const created = await createTemplateProject(name, skin);
-      enterEditor(created, { id: newProjectId(), source: "blank" }, [], {
+  function createFromTemplate(name: string, skin: "sunny" | "glacier" = "sunny") {
+    return sampleLoader.open(prepareLeaveOrReplaceProject, (created, id) => {
+      enterEditor(created, { id, source: "blank" }, [], {
         tone: "success",
         message: `已从模板「${name}」创建项目，可直接调整图层或导出到 Cocos。`,
       });
-    } catch (error) {
-      setNotice({ tone: "error", message: `加载模板失败：${error instanceof Error ? error.message : String(error)}` });
-    } finally {
-      setBusy(false);
-    }
+    }, { name, skin });
   }
 
   async function quickCreateFreeform() {
@@ -958,7 +940,7 @@ function AppShell() {
   } else if (route.page === "workbench") {
     const Workbench = WorkbenchChunk.Component();
     page = (
-      <Suspense fallback={<Skeleton variant="workbench" count={6} />}>
+      <Suspense fallback={<RouteFallback><Skeleton variant="workbench" count={6} /></RouteFallback>}>
       <Workbench
         tab={route.tab}
         joinCode={route.join}
@@ -991,7 +973,7 @@ function AppShell() {
   } else if (route.page === "site") {
     const Site = SiteChunk.Component();
     page = (
-      <Suspense fallback={<Skeleton variant="paragraph" />}>
+      <Suspense fallback={<RouteFallback><Skeleton variant="paragraph" /></RouteFallback>}>
         <Site
           name={route.name}
           sub={route.sub}
@@ -1035,7 +1017,8 @@ function AppShell() {
         }}
       />
       {page}
-      {busy && route.page !== "editor" && <BusyOverlay label="正在读取…" />}
+      {sampleLoader.dialog}
+      {operationBusy && route.page !== "editor" && <BusyOverlay label="正在读取…" />}
       {newDialog && (
         <Suspense fallback={null}>
           <NewProjectDialog onClose={() => setNewDialog(false)} onCreate={createBlank} />

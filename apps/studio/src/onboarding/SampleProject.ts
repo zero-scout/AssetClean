@@ -1,10 +1,19 @@
 import { downloadBlob } from "../tools/download";
 import { SAMPLE_PROJECT_NAME } from "./onboarding";
+import { loadVoyageSheets } from "../workbench/voyageSheets";
+import type { Skin } from "../workbench/voyageArt";
 
-export async function createStarportSampleProject() {
-  const { createTemplateProject } = await import("../workbench/templates");
-  const project = await createTemplateProject("七日签到弹窗");
-  project.name = SAMPLE_PROJECT_NAME;
+export type TemplateChoice = { name: string; skin: Skin };
+
+export async function createStarportSampleProject(signal?: AbortSignal, template?: TemplateChoice) {
+  const skin = template?.skin ?? "sunny";
+  const lobby = template?.name === "大厅主界面";
+  const [{ createTemplateProject }, images] = await Promise.all([
+    import("../workbench/templates"), loadVoyageSheets(skin, lobby, signal),
+  ]);
+  signal?.throwIfAborted();
+  const project = await createTemplateProject(template?.name ?? "七日签到弹窗", skin, images);
+  if (!template) project.name = SAMPLE_PROJECT_NAME;
   return project;
 }
 
