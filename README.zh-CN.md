@@ -4,6 +4,27 @@
 
 在浏览器里导入 PSD 或 PNG，编辑图层、换贴图、做特效和地形，再导出到 Cocos Creator 2.x / 3.x、Unity、Godot 或 Unreal。工作台还包含 3D 关卡编辑、自动试玩、回放与外部 Agent 配对。
 
+## 让 AI 帮你安装
+
+点击代码块右上角的复制按钮，把整段提示词发给能在你电脑上执行命令的 AI Agent，比如 Codex 或 Claude Code。
+
+```text
+请在这台电脑上安装并启动 AssetClean 社区版。
+项目地址 https://github.com/zero-scout/AssetClean
+
+1. 检查 Node.js 24 和 npm 11，优先用已有环境。
+   用 Git 克隆到新目录，没装 Git 就下载 main 分支的 ZIP 并解压。
+   保留已有项目和全局设置，无需登录或配置 API Key。
+2. 在仓库根目录依次执行以下命令，遇到错误先排查。
+   npm ci --ignore-scripts
+   npm run build
+3. 启动前设置 HOST=127.0.0.1。如果 8787 已占用，用 PORT
+   指定空闲端口，别停掉已有服务。然后运行 npm start。
+4. 打开 http://127.0.0.1:8787/workbench（按实际端口调整），
+   验证工作台能加载。保持服务运行，告诉我访问地址、安装目录、
+   如何停止和下次启动。如果没装好，请说明卡在哪一步。
+```
+
 ## 三步启动
 
 安装 Node.js 24 和 npm 11，在仓库根目录运行
