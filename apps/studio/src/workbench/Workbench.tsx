@@ -684,6 +684,7 @@ function ProjectsSubnav({
 }
 
 const templatePreview = (name: string, skin: Skin = "sunny") => `${import.meta.env.BASE_URL}starport/voyage/${name}-${skin}.webp`;
+const dashboardPreview = (name: string) => `${import.meta.env.BASE_URL}starport/previews/${name}.webp`;
 const learnMediaUrl = (file: string) => `${import.meta.env.BASE_URL}learn-media/${file}?v=voyage2`;
 
 /** 跨页面常驻的工作台动态轮播条，切换工作台子页面时不重挂载、不闪烁。 */
@@ -953,9 +954,9 @@ export function DashboardTab({
   ];
 
   const starterTemplates = [
-    { title: "星港补给商城", meta: "商城列表 · 九宫格组件", badge: "1280×720", img: "market", templateName: "商城" },
-    { title: "云海航路大厅", meta: "横屏主界面 · 入口编排", badge: "1920×1080", img: "lobby", templateName: "大厅主界面" },
-    { title: "战斗结算弹窗", meta: "胜负两态 · 星级奖励", badge: "720×1280", img: "result", templateName: "结算界面" },
+    { title: "星港补给商城", meta: "商城列表 · 九宫格组件", badge: "1280×720", img: dashboardPreview("market-sunny"), templateName: "商城" },
+    { title: "云海航路大厅", meta: "横屏主界面 · 入口编排", badge: "1920×1080", img: dashboardPreview("lobby-sunny"), templateName: "大厅主界面" },
+    { title: "战斗结算弹窗", meta: "胜负两态 · 星级奖励", badge: "720×1280", img: templatePreview("result"), templateName: "结算界面" },
   ] as const;
 
   const featuredLessons = LEARN_LESSON_META.slice(1, 4);
@@ -1078,14 +1079,14 @@ export function DashboardTab({
         </button>
         <button type="button" onClick={() => onTab("templates")} disabled={busy}>
           <span className="wb-template-art">
-            <img src={templatePreview("lobby")} alt="" />
-            <img src={templatePreview("market", "glacier")} alt="" />
+            <img src={dashboardPreview("lobby-sunny")} alt="" />
+            <img src={dashboardPreview("market-glacier")} alt="" />
           </span>
           <strong>从模板创建<Icon name="arrowRight" /></strong>
           <span>选择预设界面</span>
         </button>
         <button type="button" className="wb-starter-card wb-starter-hero" onClick={onOpenSample} disabled={busy}>
-          <img className="wb-launch-chest" src="/starport/chest.png" alt="" />
+          <img className="wb-launch-chest" src={dashboardPreview("chest")} alt="" />
           <strong>打开内置示例<Icon name="arrowRight" /></strong>
           <span>星港七日签到</span>
         </button>
@@ -1115,7 +1116,7 @@ export function DashboardTab({
               {starterTemplates.map((tpl) => (
                 <button key={tpl.title} type="button" className="wb-starter-card" disabled={busy} onClick={() => pickTemplate(tpl.templateName)}>
                   <span className="wb-starter-thumb">
-                    <img src={templatePreview(tpl.img)} alt={tpl.title} decoding="async" draggable={false} />
+                    <img src={tpl.img} alt={tpl.title} decoding="async" draggable={false} />
                   </span>
                   <span className="wb-starter-meta">
                     <span className="wb-starter-meta-head">

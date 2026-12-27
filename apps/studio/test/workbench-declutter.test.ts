@@ -232,6 +232,22 @@ describe("Dashboard 有项目时收起顶部引导/快捷横条与 FramesStudio 
     for (const img of ["lobby-sunny.webp", "market-glacier.webp", "market-sunny.webp", "result-sunny.webp"]) {
       expect(emptyDashHtml).toContain(img);
     }
+    // 让首次打开示例所需的原图独占更多带宽。卡片只能请求对应的小图。
+    const originals = [
+      "chest.png", "lightning.png", "cards/frames-matting.webp",
+      "voyage/lobby-sunny.webp", "voyage/lobby-glacier.webp", "voyage/market-sunny.webp", "voyage/market-glacier.webp",
+    ];
+    const asset = (path: string) => readFileSync(join(STUDIO_ROOT, "public/starport", path));
+    let thumbnailBytes = 0;
+    for (const path of originals) {
+      const preview = "previews/" + path.split("/").pop()!.replace(/\.png$/, ".webp");
+      expect(emptyDashHtml).toContain("starport/" + preview);
+      expect(emptyDashHtml).not.toContain("starport/" + path);
+      const thumbnail = asset(preview);
+      expect(thumbnail.toString("ascii", 8, 12)).toBe("WEBP");
+      thumbnailBytes += thumbnail.length;
+    }
+    expect(thumbnailBytes).toBeLessThan(originals.reduce((sum, path) => sum + asset(path).length, 0) / 3);
     expect(emptyDashHtml).toContain("lesson-grid");
     expect(emptyDashHtml.match(/class="lesson-icon"/g) ?? []).toHaveLength(3);
     expect(emptyDashHtml).not.toContain("lesson-body");

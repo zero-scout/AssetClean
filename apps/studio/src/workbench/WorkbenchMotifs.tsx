@@ -53,17 +53,17 @@ export function StudioTileMotif({ kind }: { kind: StudioMotifKind }) {
       ) : kind === "skin" ? (
         <>
           {/* 两半同心取景，晴天图多铺 8 个视图单位，避免分数像素让主题底色从拼缝透出。 */}
-          <image href={`${base}/voyage/lobby-sunny.webp`} x="-8" width="496" height="300" preserveAspectRatio="xMidYMid slice" />
-          <image href={`${base}/voyage/lobby-glacier.webp`} x="480" width="480" height="300" preserveAspectRatio="xMidYMid slice" />
+          <image href={`${base}/previews/lobby-sunny.webp`} x="-8" width="496" height="300" preserveAspectRatio="xMidYMid slice" />
+          <image href={`${base}/previews/lobby-glacier.webp`} x="480" width="480" height="300" preserveAspectRatio="xMidYMid slice" />
         </>
       ) : kind === "sfx" ? (
         <>
           <rect width="960" height="300" fill="var(--demo-night)" />
-          <image href={`${base}/lightning.png`} x="24" y="60" width="180" height="180" />
+          <image href={`${base}/previews/lightning.webp`} x="24" y="60" width="180" height="180" />
           <path d={waveform} stroke="var(--palette-amber-4)" strokeWidth="8" strokeLinecap="round" />
         </>
       ) : (
-        <image href={`${base}/cards/${kind === "vfx" ? "vfx-sfx" : "frames-matting"}.webp`} width="960" height="300" />
+        <image href={`${base}/${kind === "vfx" ? "cards/vfx-sfx" : "previews/frames-matting"}.webp`} width="960" height="300" />
       )}
     </svg>
   );
