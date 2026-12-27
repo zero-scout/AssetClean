@@ -1,8 +1,14 @@
+<a id="assetclean-community"></a>
+
 # AssetClean 社区版
 
-[官网](https://aclean.cc/) · [English](README.md) · [MCP 接入与工具清单](#mcp) · [自托管](docs/self-host.md) · [算力接口](docs/compute.md) · [示例素材与品牌](ASSETS.md)
+[官网](https://aclean.cc/) · [English](README.en.md) · [让 AI 帮你安装](#让-ai-帮你安装) · [MCP 接入与工具清单](#mcp) · [自托管](docs/self-host.md) · [算力接口](docs/compute.md) · [示例素材与品牌](ASSETS.md)
 
 在浏览器里导入 PSD 或 PNG，编辑图层、换贴图、做特效和地形，再导出到 Cocos Creator 2.x / 3.x、Unity、Godot 或 Unreal。工作台还包含 3D 关卡编辑、自动试玩、回放与外部 Agent 配对。
+
+![换皮工坊中的原图与替换效果](apps/studio/src/workbench/updates/skin.webp)
+
+<a id="install-with-an-ai-agent"></a>
 
 ## 让 AI 帮你安装
 
@@ -25,6 +31,8 @@
    如何停止和下次启动。如果没装好，请说明卡在哪一步。
 ```
 
+<a id="run-locally"></a>
+
 ## 三步启动
 
 安装 Node.js 24 和 npm 11，在仓库根目录运行
@@ -37,6 +45,8 @@ npm start
 
 打开[工作台](http://127.0.0.1:8787/workbench)，点「打开内置示例」，选中图层后按 Ctrl+D，保存再刷新，最后点「导出 Cocos 3.x」检查工程包。也可以运行 `docker compose up --build`，默认只监听本机。
 
+<a id="what-you-get"></a>
+
 ## 从一个真实项目开始
 
 1. 按[图层命名约定](docs/psd-naming.md)准备 PSD。没有 PSD 可以直接导入图片。
@@ -45,6 +55,8 @@ npm start
 4. 云端算力默认关闭。可以在浏览器配置自己的对话模型，或由站点部署者接入[算力适配器](docs/compute.md)。自带模型使用第三方服务时可能产生费用，提交前请检查将要发送的内容。
 
 ## MCP
+
+[查看官网的 MCP 提示词示例](https://aclean.cc/learn/l11-mcp-prompts)
 
 把自己的 AI Agent 接到画布、游戏或引擎工程里。[官网工作台](https://aclean.cc/workbench)需登录后配对。连接时保持网页打开，配对地址只给你信任的客户端，用完断开。外部模型费用按你自己的服务计费。
 
@@ -76,6 +88,8 @@ npm start
 写回前请备份工程。[Blender 同步插件](tools/blender-link/addon/README.md)可配合另行安装的 DCC MCP Blender 使用。
 
 </details>
+
+<a id="develop"></a>
 
 [参与开发](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [版本记录](CHANGELOG.md) · [后续计划](ROADMAP.md)
 
